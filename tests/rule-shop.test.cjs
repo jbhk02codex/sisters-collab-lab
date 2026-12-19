@@ -97,3 +97,29 @@ test('相鄰連攜、缺槽、三級成本，手牌每場一次',()=>{
  assert.equal(v(['','','may']).tier,3);
  r.cards('order');assert.throws(()=>r.cards('order'));
 });
+test('親赴失敗照付委託金，只扣一項，不給支線經驗或充能',()=>{
+ for(const mode of ['item','cash','rep']){
+  const {go,get,cards}=runner();go('open');go('deal','pass');
+  if(mode==='item')go('buy','cell');
+  if(mode==='rep'){go('buy','salt');go('buy','salt')}
+  go('dusk');go('route','visit');if(mode==='item')go('pack','inv_1');
+  go('start');cards('hit','seal','hit');go('start');cards('hit','hit');
+  assert.equal(get().step,'won');assert.equal(get().charge,0);
+  go('start');cards('hit','hit','seal','hit');go('endnight');
+  assert.equal(get().cash,{item:380,cash:370,rep:320}[mode]);assert.equal(get().rep,mode==='rep'?4:5);
+  assert.equal(get().xp,40);assert.equal(get().charge,1);assert.equal(get().items.length,mode==='rep'?2:0);
+ }
+});
+test('第二天補貨修正貼紙，預留、出門、改字只扣一實例',()=>{
+ const r=runner(),{go,get}=r;night1(r);go('dawn');go('upgrade');go('buy','fix');go('dusk');go('reserve','inv_1');go('route','visit');
+ go('pack','inv_1');assert.equal(stock(get()).length,0);go('start');
+ const n=get().charge;
+ go('play',{act:'edit',arg:{slots:['','','lower'],method:'inv_1'}});
+ assert.equal(get().items.length,0);assert.equal(get().charge,n);
+});
+test('固定種子交貨、回存再結算，未命中實例退回，黃昏選擇鎖定',()=>{
+ const r=runner(),{go,get,cards,reload}=r;go('open');go('deal','1');go('buy','salt');go('dusk');go('reserve','inv_1');go('reserve','inv_2');
+ go('route','sale');const saved=get().pending;assert.deepEqual(reload().pending,saved);assert.throws(()=>go('route','visit'));
+ go('start');cards('hit','seal','hit');go('start');cards('hit','hit','seal','hit');go('endnight');
+ assert.equal(stock(get()).length,1);assert.equal(stock(get())[0].instanceId,'inv_1');assert.equal(get().journal[0].locked.seed,saved.seed);
+});
