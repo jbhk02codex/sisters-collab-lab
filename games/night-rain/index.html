@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c161d">
+<!-- 任務：首玩守門與折返樓梯文案、呈現順序修正 | 作者：Codex | 2026-12-20 | v5.3.1 -->
 <title>夜雨寄物所｜零點取件</title>
 <style>
 :root{color-scheme:dark;--ink:#0b141b;--fg:#f7f2e6;--sub:#b6c8cd;--line:#344850;--fog:#91cfca;--sun:#ffda95;--red:#ff9984;--serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif}
@@ -126,6 +127,25 @@ main:focus{outline:none}
 .sounds span{flex:1;text-align:center;border-bottom:2px solid #456067;color:#91a5a7;padding:4px 0;font-size:14px}
 .sounds .live{color:var(--sun);border-color:#e2b865;background:linear-gradient(0deg,#e2b86515,transparent)}
 .words button{padding:8px 12px;font-size:15px}
+/* Keep both guard choices and the first stair action in view on short screens. */
+.board:has(.first-night) .option b{white-space:nowrap}
+@media(max-width:700px){
+ .board:has(.first-night) .scene{height:clamp(103px,17svh,150px)}
+ .board:has(.first-night) .left{padding-bottom:13px}
+ .board:has(.first-night) .option{padding:11px 14px}
+ .board:has(.first-night) .stack{margin:12px 0;gap:10px}
+ .board:has(.first-night) .right{padding:16px 19px}
+}
+@media(max-width:360px) and (max-height:680px){
+ .board:has(.first-night) .scene{height:74px}
+ .board:has(.first-night) .left{padding:0 12px 9px}
+ .board:has(.first-night) .right{padding:12px}
+ .board:has(.first-night) h1{font-size:22px;margin:5px 0}
+ .board:has(.first-night) .paper{margin-top:8px;padding:7px 10px}
+ .board:has(.first-night) .paper strong{font-size:16px}
+ .board:has(.first-night) .lead{line-height:1.52}
+ .board:has(.first-night) .stack{margin:8px 0}
+}
 </style>
 </head>
 <body>
@@ -529,7 +549,7 @@ const priceNote=()=>s.rep<=3?'（口碑偏低，委託金已減兩成）':'';
 const lossText='失敗照付委託金，無經驗、無充能。只遺失一件隨身消耗品，沒帶就扣 30 錢，錢不足才改扣 1 口碑。';
 const journal=()=>'<ol class="log">'+s.transactions.map(t=>'<li>'+t.label+'</li>').join('')+'</ol>';
 function book(){
- openModal('寄物所帳簿',meta()+'<p class="notice">詭異入侵約一個月。我們四個原本只替街坊保管行李。現在，他們連不敢帶回家的東西也交給我們。</p>'+
+ openModal('寄物所帳簿',meta()+(s.day===1?note('體力決定今晚能跑幾趟。充能是改字用的次數，口碑是街坊的信任，侵蝕越高，街上越危險。'):'')+'<p class="notice">詭異入侵約一個月。我們四個原本只替街坊保管行李。現在，他們連不敢帶回家的東西也交給我們。</p>'+
  note('你是店主。姊妹各有本業，改字的力量借自收容物。這局只存在本機瀏覽器。')+
  (s.words.length?'<p>已取得永久詞　<b>'+s.words.join('、')+'</b></p>':'')+
  (s.skill?'<p>本次成長　'+s.skill+'</p>':'')+
@@ -537,7 +557,7 @@ function book(){
  detail('收支與收容紀錄',journal()||'')+bar(btn('從頭開始','restart','ghost')+main('回到現場','cancel')));
 }
 function hints(lines){
- return detail('聽姊妹的觀察　·　不花一手',Object.entries(lines).map(([who,text])=>s.hints.includes(who)?'<p><b>'+who+'</b>　'+text+'</p>':btn(who,'hint:'+who,'ghost')).join(' ')+note('每人每晚一次，出牌另計。'));
+ return detail((s.at==='stairs'?'聽姊妹的觀察　·　不算出招':'聽姊妹的觀察　·　不花一手'),Object.entries(lines).map(([who,text])=>s.hints.includes(who)?'<p><b>'+who+'</b>　'+text+'</p>':btn(who,'hint:'+who,'ghost')).join(' ')+note('每人每晚一次，出牌另計。'));
 }
 function pageStory(){
  switch(s.at){
@@ -545,23 +565,23 @@ function pageStory(){
  '<p>洗衣店的晚班店員阿芬，抱著一件滴水的白襯衫進了店。水滴落在櫃檯上，慢慢往她手邊爬。</p>'+
  speak('阿芬','那台洗衣機早就拔了插頭，這件衣服還在裡面轉。今晚十二點，能不能陪我守著門？'),main('看看襯衫口袋'));
  case 'ticket':return story('fen','第一天　午後  ·  洗衣店的委託','誰得替它開門？',
- '<p>你從胸前口袋抽出一張紙。襯衫濕透了，紙卻是乾的。</p>'+slip('取件單　／　取件時間  00:00','取件者到店時，保管人必須開門。')+
- trio('這張單子把開門的人也寫死了。','她一直把右手藏在口袋裡。','沒寫取件者得是人。'),main('先試試粗鹽'));
+ '<p>你從濕透的口袋抽出一張乾紙。襯衫寄放在阿芬店裡，她就是「保管人」。「取件者」是零點要來拿襯衫的那位。</p>'+slip('取件單　／　取件時間  00:00','取件者到店時，保管人必須開門。')+
+ trio('這個「必須」，沒讓阿芬選。','她一直把右手藏在口袋裡。','只寫幾點來，沒寫誰來。'),main('先試試粗鹽'));
  case 'salt':return story('salt','第一天　傍晚  ·  櫃檯','這一圈鹽，兩邊都擋',
  '<p>你拿櫃檯上剩的幾粒鹽，沿杯底畫了一圈。那滴水在鹽線前停住了。你想把杯子推出去，也推不動。</p>'+
  slip('粗鹽　／　撒完用掉一包','沿門檻撒一圈，今晚誰也跨不過，包括我們。')+
  '<p>阿芬還得開前門讓我們進店。今晚先留著這包鹽，我們陪她去。</p>',main('跟阿芬約好碰面'));
  case 'promise':return story('street','第一天　黃昏  ·  洗衣店門口','陪阿芬守到零點',
  '<p>詭異闖進這條街快一個月了。我們四個普通人，把寄物櫃檯改成了收容小店。現在得靠收來的東西，改掉紙上的字。</p>'+
- speak('夏禾','我帶了張舊貼紙。等字浮出來，讓你改一次。')+
- '<div class="notice">今晚親赴守門，接著走後梯回家。用完今天的 3 格體力，粗鹽留在店裡。</div>'+note('獵人剛結清舊貨款，已收 100 錢。'),main('陪阿芬進洗衣店'));
+ speak('夏禾','這張舊貼紙能改字。今晚讓你免費改一次。')+
+ '<div class="notice">今晚你親自陪阿芬守門，再走後梯回家。這趟會用完今天的體力，粗鹽留在店裡。</div>'+note('獵人剛結清舊貨款，已收 100 錢。'),main('陪阿芬進洗衣店'));
  case 'silent':return story('door','第一晚　零點  ·  洗衣店',s.demo?'整條街，忽然靜了':'門外沒聲音了',
  (s.demo?slip('取件單　／　墨跡還沒乾','取件者到店時，保管人<mark>可以</mark>開門。'):'<p>你驅散了最後一聲催促。門把鬆了。</p>')+
- speak('阿芬','那我就不開了。')+'<p>她慢慢鬆開手。門外的積水退下去，後樓梯卻響起兩串腳步。</p>'+note('收回門框上的碎片，帶著「退」和「封」上樓，充能 +1。'),main('從後梯離開'),true);
+ speak('阿芬','那我就不開了。')+'<p>她慢慢鬆開手。門外的積水退下去，後樓梯卻響起兩串腳步。</p>'+note('從門框收回「退」和「封」。碎片有 1 點充能，夠你改一次字。'),main('從後梯離開'),true);
  case 'capture':return story('stairs','第一晚　零點過後  ·  收容','把折返樓梯收進掌心',
  '<p>最後一串腳步縮進樓層牌。牌子揭下來，只剩下薄薄一片。阿芬的腳終於踩上了一樓。</p>'+
  slip('收容成功　／　永久詞　＋ 2 充能','聚　把散開的東西拉回一處。')+
- speak('咪咪','要是有好幾個聲音一起喊，我就能把它們領到同一扇門。')+note('「聚」永久保留。使用時只付充能或貼紙。'),main('帶著「聚」回店'),true);
+ speak('咪咪','要是有好幾個聲音一起喊，我就能把它們領到同一扇門。')+note('「聚」可以反覆用。改字會用掉充能，也能用一張修正貼紙代付。'),main('帶著「聚」回店'),true);
  case 'dawn':return story('fen','第二天　清晨  ·  結帳','阿芬來還那張單子',
  speak('阿芬','昨晚我終於睡著了。今早水痕從我門前一路拐進鐘錶行，老周也跟著我來了。')+
  '<div class="notice">委託金 300 錢，經驗 +20、充能 +1、口碑 +1。今天體力回滿。</div>',main('收下委託金','settle'),true);
@@ -649,32 +669,88 @@ function outcome(a){
 function move(a,highlight=false){
  return `<button class="option ${highlight?'special':''}" data-ui="move:${a.id}" ${a.missing?'disabled':''}><strong>${a.name}</strong><span>${a.desc} ${a.cost}。${a.missing||outcome(a)}</span></button>`;
 }
+// v5.3.1 • Presentation only. actions() and predict() remain authoritative.
+function firstNightCopy(a){
+ const f=s.fight,p=predict(f,a);
+ const free='免費';
+ if(s.at==='door'){
+  if(a.id==='demo')return ['夏禾・改令','把「必須」改成「可以」。阿芬可以不開門，敲門聲立刻停下。','免費示範一次，粗鹽留著'];
+  return ['驅散',p.won?'趕走最後一聲催促，阿芬就能鬆開門把。':'趕走一聲。再驅散一次就能守住門。',free];
+ }
+ const finish='腳步聲全消失，收容樓梯，拿到「聚」。';
+ const cost='用掉 '+a.charge+' 點充能';
+ switch(a.id){
+  case 'hit':return ['驅散',p.won?finish:'打散一段腳步聲。再驅散一次就能收容樓梯。',free];
+  case 'block':return ['封門',(p.count<f.count?'讓腳步退遠一格。':'暫時擋住腳步聲，讓它停在原處。')+'回音還在，仍要驅散。','免費，本場一次'];
+ }
+ if(a.word==='退')return ['退・讓腳步退回去',p.won?finish:'退掉一段腳步聲，還剩一段。腳步不會靠近。',cost];
+ if(a.word==='封')return ['封・鎖住折返口','腳步聲暫停。下次驅散就能清掉剩下的'+(f.left===1?'一':'兩')+'段。',cost];
+ return [a.name,a.desc,a.cost];
+}
+function firstNightOption(a,primary=false){
+ const [name,effect,cost]=firstNightCopy(a);
+ return `<button class="option ${primary?'special':''}" data-ui="move:${a.id}"><strong>${name}</strong><span>${effect} <b>${cost}</b></span></button>`;
+}
+function firstNight(d,moves){
+ const f=s.fight,hit=moves.find(a=>a.id==='hit');
+ const paper=slip(d.object,d.rule);
+ if(s.at==='door'){
+  const intro='<p class="lead">「我來拿襯衫。」阿芬聽著像是熟人的聲音。門外積著水，襯衫還在滴。誰也看不清外頭是不是人。</p>';
+  const status=f.turns?'還有一聲。阿芬的手仍扣著門把。':'零點敲門的自稱「取件者」。阿芬是「保管人」，她的手正自己轉動門把。';
+  return board('door','第一晚　零點  ·  洗衣店','讓阿芬自己決定開不開門',intro+paper,
+   '<p class="lead first-night" role="status">'+status+'</p>'+note('別讓取件單逼她開門。選好再確認。')+
+   '<div class="stack">'+firstNightOption(moves.find(a=>a.id==='demo'),true)+firstNightOption(hit)+'</div>');
+ }
+ const words=moves.filter(a=>a.word&&!a.missing);
+ const block=moves.find(a=>a.id==='block');
+ const status=f.boost?'折返口已封住。現在驅散就能收容。':f.left===1?'只剩最後一段腳步聲。':'兩段腳步聲，可以直接驅散。';
+ const timing='<p>手數只記錄你出了幾次招，目前用了 '+f.turns+' 手。</p>'+
+  '<p>計數代表腳步有多近，目前 '+f.count+' / '+f.max+'。驅散會前進一格，退和封門會退一格，封住樓梯則停在原處。</p>'+
+  '<p>出招後先看腳步聲是否消失。清掉最後一段就成功，即使計數剛好滿了也算。計數滿了還有回音，才會回到二樓重試。</p>';
+ return board('stairs','第一晚　·　洗衣店後梯','收容折返樓梯，拿到「聚」',
+  '<p class="lead">你們又繞回二樓。讓腳步聲消失，就能把樓梯收進牌裡。「聚」以後都能用。</p>'+paper,
+  '<h3 class="first-night" role="status">'+status+'</h3>'+
+  '<div class="stack">'+firstNightOption(hit,true)+'</div>'+
+  (words.length?note('也能改字。還有 '+s.charge+' 點充能，夠改一次。')+
+   '<div class="stack">'+words.map(a=>firstNightOption(a)).join('')+'</div>':'')+
+  (block?detail('其他可用招式 · 封門',firstNightOption(block)):'')+
+  detail('查看出招紀錄與判定順序',timing)+
+  hints({夏禾:'牌上寫的是腳步，沒說人非得跟著走。',咪咪:'阿芬每走一步，都先回頭看一眼。',谷雨:'第二次經過這裡，牆上的刮痕也一樣。'}));
+}
+function confirmFirstNight(a){
+ const [name,effect,cost]=firstNightCopy(a),p=predict(s.fight,a);
+ const changed=a.id==='demo'?slip('改令預覽','取件者到店時，保管人<mark>可以</mark>開門。'):'';
+ const timing=p.won&&p.count>=s.fight.max?'先看聲音是否消失。這次會清掉最後一聲，計數（危險程度）剛好滿了也算成功。':'';
+ openModal(name,changed+'<p>'+effect+'</p><p class="gold">'+cost+'</p>'+
+  (timing?'<div class="notice">'+timing+'</div>':'')+
+  bar(btn('取消','cancel')+main(a.word?'確認改寫':'確認'+a.name.split('・').at(-1),'play:'+a.id)));
+}
 function fight(){
  const f=s.fight,id=s.at,d=fights[id],moves=actions(s);
+ if(id==='door'||id==='stairs')return firstNight(d,moves);
  const combo=moves.find(a=>a.card==='誘聲'&&!a.item);
  const recommended=combo&&!combo.missing?combo:moves.find(a=>a.card==='誘聲'&&!a.missing);
- const opening=id==='door';
- const options=opening?[moves[1],moves[0]]:[recommended,moves[0]].filter(Boolean);
+ const options=[recommended,moves[0]].filter(Boolean);
  const edits=moves.filter(a=>a.word&&!a.lock&&!a.item);
  const extras=moves.filter(a=>!options.includes(a)&&!a.word);
  const left='<p class="lead">'+d.line+'</p>'+slip(d.object,d.rule)+
  (s.skill==='膽識'?slip('同時看見的第二條規則','最後一處消失時，計數立即停止。'):'');
  return board(id,'第'+(s.day===1?'一':'二')+'晚　·　'+d.place,d.title,left,
- (opening?'<h2>選一招守住門</h2><p class="note">點一下看結果，確認才會出手。</p>':'')+row('<h3>還有 <b>'+f.left+'</b> '+d.unit+'</h3><span>已用 '+f.turns+' 手　計數 '+f.count+' / '+f.max+'</span>')+
+ row('<h3>還有 <b>'+f.left+'</b> '+d.unit+'</h3><span>已用 '+f.turns+' 手　計數 '+f.count+' / '+f.max+'</span>')+
  (id==='street'?'<div class="sounds" aria-hidden="true">'+Array.from({length:f.total},(_,i)=>'<span class="'+(i<f.left?'live':'')+'">'+(i<f.left?(f.left===1&&f.used.includes('誘聲')?'同一扇門':['街口','騎樓','巷尾','側門'][i]):'靜')+'</span>').join('')+'</div>':'')+
- note(opening?'兩聲都消失，門就守住了。':'先清場就成功。計數滿時若還有目標，'+(id==='water'?'老周的委託才算失敗。':'要重試這一場。'))+
+ note('先清場就成功。計數滿時若還有目標，'+(id==='water'?'老周的委託才算失敗。':'要重試這一場。'))+
  (f.last?'<div class="notice" role="status">'+f.last+'</div>':'')+
  '<div class="stack">'+options.map((a,i)=>move(a,!i&&a.id!=='hit')).join('')+'</div>'+
- (opening?'':(edits.length?btn('改寫規則　'+[...new Set(edits.map(a=>a.word))].join(' ／ '),'write'):'')+
+ ((edits.length?btn('改寫規則　'+[...new Set(edits.map(a=>a.word))].join(' ／ '),'write'):'')+
  '<div class="stats"><span>充能 '+s.charge+'</span><span>隨身貼紙 '+pack(s).filter(i=>i.def==='patch').length+'</span><span>餘力 '+s.energy+'</span></div>'+
  (extras.length?detail('其他手段與隨身物品','<div class="stack">'+extras.map(a=>move(a)).join('')+'</div>',extras.some(a=>a.item)):'')+
- hints({夏禾:id==='street'?'看「分頭」，能改的是聲音的去向。':'先看動作，能退的東西就不必硬擋。',咪咪:id==='stairs'?'阿芬每走一步，都先回頭看一眼。':'街坊還在裡面，沒人敢出來。',谷雨:id==='address'?'門牌換了，螺絲孔還在原處。':'看清期限，最後一手也來得及。'})));
+ hints({夏禾:id==='street'?'看「分頭」，能改的是聲音的去向。':'先看動作，能退的東西就不必硬擋。',咪咪:'街坊還在裡面，沒人敢出來。',谷雨:id==='address'?'門牌換了，螺絲孔還在原處。':'看清期限，最後一手也來得及。'})));
 }
 function confirmMove(a){
+ if(s.at==='door'||s.at==='stairs')return confirmFirstNight(a);
  const editing=!!a.word;
- const detailText=a.id==='demo'?slip('改令預覽　／　只改這一次','取件者到店時，保管人<mark>可以</mark>開門。'):'';
  const p=predict(s.fight,a);
- openModal(a.name,detailText+'<p>'+a.desc+'</p><p class="gold">'+a.cost+'</p><div class="notice">'+outcome(a)+'</div>'+
+ openModal(a.name,'<p>'+a.desc+'</p><p class="gold">'+a.cost+'</p><div class="notice">'+outcome(a)+'</div>'+
  (s.at==='water'&&(p.lost||a.unknown)?note(lossText):'')+
  bar(btn('取消','cancel')+main(editing?'確認改寫':'確認'+a.name.split('・').at(-1),'play:'+a.id,!!a.missing)));
 }
