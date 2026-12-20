@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c161d">
+<title>夜雨寄物所｜零點取件</title>
+<style>
+:root{color-scheme:dark;--ink:#0b141b;--fg:#f7f2e6;--sub:#b6c8cd;--line:#344850;--fog:#91cfca;--sun:#ffda95;--red:#ff9984;--serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 5%,#1c323b,transparent 62%) fixed,var(--ink);color:var(--fg);font:16px/1.72 "PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;letter-spacing:.03em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(107deg,transparent 0 36px,#88adb408 37px,transparent 38px 74px);z-index:-1}
+body>header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,.row,.brand,.period,.actions,.speaker,.label{display:flex;align-items:center;gap:14px}
+header,footer,.row{justify-content:space-between}
+header{height:clamp(76px,11vh,112px)}
+.brand{font:bold 24px var(--serif);letter-spacing:.19em;gap:12px}
+.period{font-size:15px;letter-spacing:.13em;color:var(--sub)}
+.period i,.label:before{display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:var(--sun);content:""}
+main{border:1px solid #43565b;background:#0e1b23;box-shadow:0 25px 100px #01070a66;position:relative;isolation:isolate;overflow:hidden;border-radius:5px}
+.scene{position:absolute;inset:0;z-index:-1;background:#0b171e}
+.scene svg{width:100%;height:100%;display:block}
+.scene:after{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#08131bf7 1%,#08131be8 27%,#08131b96 46%,transparent 68%),linear-gradient(0deg,#08141ba8,transparent 30%)}
+.story{min-height:clamp(530px,73svh,760px);padding:clamp(32px,5vw,76px);display:flex;flex-direction:column;justify-content:center;width:55%}
+.label{font-weight:600;color:var(--sun);font-size:14px;letter-spacing:.18em;gap:12px}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,.quote,.paper strong{font-family:var(--serif);font-weight:bold;line-height:1.48;text-wrap:balance}
+h1{font-size:clamp(30px,3.4vw,46px);letter-spacing:.055em;margin:12px 0 16px}
+h2{font-size:25px;margin:12px 0}h3{font-size:18px;font-weight:600}
+p+p{margin-top:12px}
+.lead,.story p{font-size:18px;line-height:1.88;text-shadow:0 1px 3px #000}
+.speaker{color:var(--fog);font-weight:600;margin:26px 0 7px}
+.speaker:after{content:"";height:1px;width:88px;background:linear-gradient(90deg,#88bab5,transparent)}
+.quote{font-size:clamp(20px,1.75vw,24px);line-height:1.78;margin:0 0 0 -.42em;text-shadow:0 2px 7px black}
+.actions{flex-wrap:wrap;margin-top:24px}
+button,summary,select{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button,select{padding:10px 18px;border:1px solid #506773;border-radius:4px;background:#162832;min-height:46px;letter-spacing:.03em}
+button{display:inline-flex;justify-content:center;align-items:center;gap:10px;line-height:1.5}
+button.main{background:linear-gradient(110deg,#ffe3ab,#edc17e);color:#1d2020;font-weight:700;border:1px solid #ffe0a9;box-shadow:0 3px 22px #f9c46e14;padding:14px 23px;gap:26px}
+.story .actions{margin-top:34px}
+button.main:after{content:"⟶";font:23px/1 system-ui}
+button.ghost{background:transparent;color:#d6e3e4;padding:8px 14px;font-size:15px}
+button:not(:disabled):hover,summary:hover{border-color:var(--sun);filter:brightness(1.13)}
+:focus-visible{outline:3px solid var(--fog);outline-offset:3px}
+button:disabled{opacity:.52;cursor:default}
+button[aria-pressed=true],button.pick{border-color:var(--fog);color:#b9f9e8;background:#1c393d}
+footer{margin-top:17px;padding:0 2px 26px;color:#9eb4ba;font-size:14px;letter-spacing:.12em}
+footer span{display:flex;align-items:center;gap:9px}
+footer i{display:inline-block;width:26px;height:2px;background:#43565b}
+footer i.on{background:var(--sun)}
+.paper{margin:20px 0 4px;color:#282723;padding:16px 24px;background:repeating-linear-gradient(0deg,#43341a08 0 1px,transparent 1px 4px),linear-gradient(120deg,#efe3cc,#cdbd9f);box-shadow:0 5px 18px #0003;position:relative;border-left:5px solid #9e543c}
+.paper small{color:#6f4230;letter-spacing:.16em;display:block;border-bottom:1px dashed #8e7f6f;padding-bottom:6px;margin-bottom:9px}
+.paper strong{font-size:21px}mark{background:transparent;color:#a13226;border-bottom:2px solid}
+.note{font-size:15px;color:var(--sub);line-height:1.72}
+.gold,b{color:var(--sun)}.good{color:var(--fog)}.bad{color:var(--red)}
+.talk{margin:18px 0 0;padding:14px 0;border-block:1px solid #78909a55}
+.talk div{display:flex;gap:16px;margin:5px 0}
+.talk span{min-width:2.25em;color:var(--fog);font-weight:600}
+.board{display:grid;grid-template-columns:45% 55%;min-height:clamp(545px,74svh,780px)}
+.board .left{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,44px);background:#0a1821}
+.board .scene{height:min(100%,740px)}
+.board .scene:after{background:linear-gradient(0deg,#0a1821 1%,#0a1821ee 27%,transparent 76%)}
+.left h1{font-size:clamp(26px,2.5vw,36px);margin:8px 0}
+.left .lead{font-size:17px}
+.right,.wide,dialog{padding:clamp(20px,3vw,44px)}
+.right{background:linear-gradient(140deg,#1c3039,#101d25);border-left:1px solid var(--line)}
+.stack,.grid{display:grid;gap:14px;margin:18px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel,.option{padding:16px 19px;border:1px solid #405860;background:#0d1d2599;border-radius:5px}
+.option{width:100%;text-align:left;display:block}
+.option strong{font-size:18px;color:var(--fg)}
+.option span{display:block;margin-top:6px;color:#c9d9dc;font-size:15px;line-height:1.65}
+.option strong:after{content:"›";float:right;color:var(--sun)}
+.option.special{background:#233939;border-color:#72958b}
+.panel .row, .row{flex-wrap:wrap;gap:10px}
+.panel p{margin:8px 0}
+details{margin:14px 0;border-top:1px solid var(--line);padding-top:11px}
+summary{padding:6px 0;color:var(--fog)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--sub);margin-top:16px}
+.stats span{white-space:nowrap}
+.notice{border-left:3px solid var(--fog);padding:9px 14px;margin:14px 0;background:#88c2be0c}
+dialog{width:min(520px,94%);max-height:90svh;overflow:auto;color:inherit;border:1px solid #587179;border-radius:6px;background:#13242d;box-shadow:0 20px 100px #0009}
+dialog::backdrop{background:#030c11c9;backdrop-filter:blur(5px)}
+dialog h2{margin:0 0 14px}
+dialog .actions{justify-content:flex-end}
+#warning:not(:empty){width:min(1180px,92%);margin:0 auto 12px;background:#552b27;padding:10px}
+.words{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.words select{flex:1;padding:7px}
+.log{padding-left:20px;color:var(--sub)}.log li{margin:5px 0}
+@media(max-width:860px){
+ .story{width:63%;padding:32px}
+ .board{grid-template-columns:42% 58%}.right,.board .left{padding:21px}
+ .period{font-size:14px;gap:9px}
+ .brand{font-size:21px}
+}
+@media(max-width:700px){
+ body>header,main,footer{width:100%}
+ header{height:64px;padding:0 15px;gap:6px}
+ .brand{font-size:19px;gap:7px;letter-spacing:.1em}.brand svg{width:26px}
+ .period{display:none}button.ghost{padding:7px 11px;min-height:40px}
+ main{border-inline:none;border-radius:0}
+ .story,.board .left{padding:0 21px 26px;width:100%;min-height:auto;display:block}
+ .scene,.board .scene{position:relative;height:clamp(210px,36svh,370px);margin:0 -21px -41px;overflow:hidden}
+ .scene:after,.board .scene:after{background:linear-gradient(0deg,#0e1b23,transparent 39%)}
+ .board,.grid{display:block}.grid>.panel{margin-bottom:12px}
+ .board .left{background:#0e1b23;padding-bottom:17px}
+ .board .scene{height:clamp(140px,24svh,240px);margin-bottom:-35px}
+ h1{font-size:29px;margin:8px 0 12px}.label{font-size:13px}
+ .story p,.lead,.left .lead{font-size:16px;line-height:1.72}
+ .speaker{margin-top:16px}.quote{font-size:20px;line-height:1.6}
+ .story .actions,.actions{margin-top:20px;gap:10px}
+ .actions .main{flex:1;gap:13px}
+ .right,.wide,dialog{padding:19px}.right{border:none}
+ .panel,.option,.paper{padding:13px 15px}.paper{margin-top:13px}
+ .paper strong{font-size:18px}
+ footer{padding:0 18px 24px;font-size:12px;letter-spacing:.04em}
+ footer i{width:15px}footer span{gap:5px}
+ .stack{margin:13px 0;gap:10px}
+}
+main:focus{outline:none}
+.right{display:flex;flex-direction:column;justify-content:center}
+.right>.note{margin-top:9px}
+.right>.row{margin-top:12px}
+.right>button{align-self:flex-start}
+.story .talk{background:#09181e68}
+@media(max-width:700px){.right{display:block}.right h2{margin-top:0}.right>.row{margin-top:0}}
+.sounds{display:flex;gap:6px;margin:12px 0 5px}
+.sounds span{flex:1;text-align:center;border-bottom:2px solid #456067;color:#91a5a7;padding:4px 0;font-size:14px}
+.sounds .live{color:var(--sun);border-color:#e2b865;background:linear-gradient(0deg,#e2b86515,transparent)}
+.words button{padding:8px 12px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="34" height="39" viewBox="0 0 36 42" fill="none" stroke="#f5d49b" stroke-width="1.7" aria-hidden="true"><path d="M3 12 18 3l15 9v20l-15 8-15-8zM9 17h18m-9 0v15m-10-2V20h20v10M12 22l2 2m-2 2 2 2m8-6 2 2m-2 2 2 2"/></svg>夜雨寄物所</div><div id="period" class="period"></div><button class="ghost" data-ui="book"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.4"><rect x="3" y="2" width="14" height="16" rx="1"/><path d="M7 2v16m3-11h4m-4 3h4"/></svg>帳簿</button></header>
+<div role="alert" id="warning"></div>
+<main id="page" tabindex="-1"></main>
+<footer id="foot"></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<script id="engine">
+'use strict';
+const VERSION=53, KEY='night-rain:5.3', clamp=(x,a=0,b=10)=>Math.max(a,Math.min(x,b));
+const goods={
+ salt:{name:'粗鹽',main:'門界',sub:['地址'],power:2,price:40,use:'沿門檻撒一圈，整晚誰也跨不過，包括我們。用掉一包，封住前門後只能走後巷。'},
+ tape:{name:'錄音帶',main:'聲音',sub:['寄放'],power:2,price:50,use:'在門口放一遍空白帶，把兩群叫門聲錄進去。用完就斷，攔不住水。'},
+ cord:{name:'紅繩',main:'影',sub:['地址'],power:1,price:20,use:'繫住門牌的影子，固定一塊錯位門牌。繩會斷，只能用一次。'},
+ cell:{name:'舊電池',main:'寄放',sub:['聲音'],counter:'雨',power:1,price:25,use:'裝進擴音器，一次驅散兩群聲音。用完沒電，碰到積水會短路。'},
+ patch:{name:'修正貼紙',main:'門界',sub:['寄放'],power:3,price:80,use:'貼在現場的字上，代付一次改動詞的充能。撕下就作廢。'},
+ plate:{name:'舊門牌',main:'地址',sub:['門界'],power:3,price:0,use:'翻到背面對照螺絲孔，能看出門牌被人拆過。留作證物，不消耗。'}
+};
+const quest={id:'clock-shop',main:'門界',sub:['雨','地址'],level:3,pay:360};
+const limit=s=>s.level+2, capacity=s=>s.skill==='記憶'?5:4;
+const owned=(s,state)=>s.items.filter(i=>i.state===state);
+const reserved=s=>owned(s,'reserved_quest'), pack=s=>owned(s,'carried');
+const fee=s=>s.rep<=3?quest.pay*.8:quest.pay;
+const price=s=>Math.round(30*(s.rep>=7?.9:s.rep<=3?1.2:1));
+function randomIndex(seed,id,length){
+ let h=seed;
+ for(const ch of id)h=(Math.imul(h,31)+ch.charCodeAt(0))>>>0;
+ return h%length;
+}
+function add(s,def,cost,source,authentic=true,appraised=true,state='in_stock'){
+ s.items.push({id:++s.serial,def,cost,source,authentic,appraised,state});
+}
+function remove(s,id){s.items=s.items.filter(i=>i.id!==id)}
+function sale(s,group,q=quest){
+ const match=group.map(i=>{
+  const d=goods[i.def], tags=[q.main,...q.sub];
+  return i.authentic?{main:d.main===q.main,sub:[d.main,...d.sub].filter(t=>q.sub.includes(t)||t===q.main&&t!==d.main),counter:tags.includes(d.counter),power:d.power}:
+   {main:false,sub:[],counter:false,power:0};
+ });
+ const counter=match.some(i=>i.counter),main=match.some(i=>i.main),sub=match.some(i=>i.sub.length);
+ const primary=Math.max(...match.map(i=>i.main?i.power:0));
+ const base=main?match.findIndex(i=>i.main&&i.power===primary):match.findIndex(i=>i.sub.length);
+ const bonus=match.some((m,j)=>j!==base&&m.sub.some(t=>!match[base]?.sub.includes(t)));
+ const power=Math.min(5,Math.max(...match.map(m=>m.power))+(bonus?1:0));
+ const tag=counter?-3:main?2:sub?1:0;
+ const score=tag+clamp(power-q.level,-2,2);
+ const grade=score>=2?3:score>=0?2:score>=-2?1:0;
+ const items=group.map((i,j)=>({id:i.id,name:goods[i.def].name,out:!grade?'遺失':match[j].main||match[j].sub.length?'用掉':'退庫'}));
+ const cost=group.reduce((a,i,j)=>a+(items[j].out==='退庫'?0:i.cost),0);
+ const money=grade>=2?fee(s):0;
+ return {id:q.id,seed:randomIndex(s.seed,q.id,2147483647),grade,score,power,tag,
+   fit:counter?'相剋':main?'對症':sub?'部分對症':'不對症',result:['嚴重失敗','失敗','勉強解決','漂亮解決'][grade],
+   money,cost,net:money-cost,xp:grade>=2?10:0,rep:grade===3?1:grade===2?0:-1,items};
+}
+function penalty(s,id){
+ const possible=pack(s).filter(i=>i.def!=='plate');
+ if(possible.length){
+  const item=possible[randomIndex(s.seed,id,possible.length)];
+  remove(s,item.id);return '遺失'+goods[item.def].name+'一件';
+ }
+ if(s.money>=30){s.money-=30;return '扣 30 錢'}
+ s.rep=clamp(s.rep-1);return '口碑 −1';
+}
+const phases={day:['intro','ticket','salt','report','shop'],dusk:['promise','route'],night:['door','silent','stairs','capture','water','shore','street','hush','address','call'],settlement:['dawn','close','end']};
+function go(s,at){
+ const phase=Object.keys(phases).find(k=>phases[k].includes(at));
+ if(!phase)throw Error('場景不存在');
+ if(phase!==s.phase&&(phase==='night'||phase==='day'&&s.phase==='settlement'))s.hints=[];
+ s.phase=phase;s.at=at;
+}
+function start(seed){
+ return {saveVersion:VERSION,seed,history:[],day:1,phase:'day',at:'intro',level:1,money:0,rep:5,erosion:2,xp:0,charge:0,
+  energy:3,items:[],serial:0,words:[],transactions:[],hints:[],route:'',pending:null,skill:'',scavenge:false,
+  demo:false,hunter:'offer',fight:null,results:{},note:'',visit:null};
+}
+function log(s,id,label){
+ if(s.transactions.some(t=>t.id===id))throw Error('交易已完成');
+ s.transactions.push({id,label});
+}
+const fights={
+ door:{amount:2,limit:2,unit:'聲',title:'別讓阿芬開門',place:'洗衣店',object:'取件單',rule:'取件者到店時，保管人必須開門。',line:'門外用阿芬的聲音說「我回來了」。她明明站在你身旁，右手卻自己轉起門鎖。'},
+ stairs:{amount:2,limit:3,unit:'段',title:'帶阿芬走出折返樓梯',place:'洗衣店後梯',object:'樓層牌',rule:'人往下走，腳步必須回到二樓。',line:'阿芬走了一層，又停在同一塊「2F」前。樓下跟上來的腳步，正踩著她的拍子。'},
+ water:{amount:2,limit:3,unit:'道',title:'擋住流進鐘錶行的水',place:'鐘錶行',object:'門檻上的水痕',rule:'雨落下時，積水必須越過門檻。',line:'兩道水痕逆著斜坡爬。水裡伸出一隻手，指甲在後房的門栓上刮了一下。'},
+ street:{amount:3,limit:4,unit:'群',title:'讓整條街安靜下來',place:'雨巷',object:'騎樓的告示',rule:'雨聲裡，聲音要分頭叫門。',line:'這頭有人喊救命，那頭有人催開門。每戶聽見的都是自家人的聲音。'},
+ address:{amount:2,limit:3,unit:'塊',title:'把錯位的門牌送回原處',place:'巷尾',object:'門牌背面',rule:'零點，門牌必須互換地址。',line:'剛才還是十五號的門，一轉眼成了十七號。門縫裡夾著寄物所的收據。'}
+};
+function encounter(s,id){
+ go(s,id);
+ const def=fights[id],extra=Number(id==='street'&&s.erosion>=4);
+ s.fight={left:def.amount+extra,total:def.amount+extra,max:def.limit+extra,count:0,turns:0,used:[],last:'',boost:0,lock:false};
+}
+function introBattle(s){
+ s.energy-=2+(s.route==='visit'?1:0);
+ if(s.scavenge){s.energy--;add(s,'tape',0,'後巷搜刮',true,true,'carried');log(s,'find','後巷找回錄音帶一卷')}
+ encounter(s,s.route==='visit'?'water':'street');
+}
+// Each row is a local rule, never a global dictionary. Condition variants are explicit.
+const changes={
+ stairs:[
+ ['腳步','退','打散一段回音，計數退一格。',{hit:1,tick:-1}],
+ ['樓梯','封','封住折返口，下一次驅散清兩段。',{boost:1,tick:0}]],
+ water:[
+ ['積水','退','把水全退到隔壁，口碑 −1。',{hit:9,rep:-1}],
+ ['門檻','封','攔住水一手，下一次驅散清兩道。',{tick:0,boost:1}],
+ ['門檻','退','門檻後退，讓鄰居先撤，口碑 +1。水逼近兩格。',{tick:2,rep:1,card:'退檻'}],
+ ['積水','聚','把水引進同一個排水孔，剩一道。',{group:true}]],
+ street:[
+ ['聲音','聚','咪咪用誘聲把所有聲音聚成一群，下一手驅散就能清場。',{group:true,card:'誘聲'}],
+ ['聲音','退','退掉一群，計數退一格。',{hit:1,tick:-1}],
+ ['門口','聚','把聲音聚到店門，最多清兩群，但計數多走一格。',{hit:2,tick:2}],
+ ['門口','封','封住一戶，消掉一群，計數暫停一手。',{hit:1,tick:0}]],
+ address:[
+ ['門牌','退','把兩塊門牌送回原處，留下裂痕，侵蝕 +1。',{hit:9,erosion:1}],
+ ['地址','封','谷雨封界，換位停一手，下一次驅散清兩塊。',{tick:0,boost:1,card:'封界'}],
+ ['門牌','聚','兩塊牌疊回同一扇門，剩一處要驅散。',{group:true}]]
+};
+function actions(s){
+ const {at:id,fight:f}=s,d=fights[id],unit=d.unit;
+ const list=[{id:'hit',name:'驅散',desc:'清掉 '+Math.min(f.left,1+f.boost)+' '+unit+'。',hit:1+f.boost,cost:'免費'}];
+ if(id==='door'){
+  list.push({id:'demo',name:'夏禾・改令',desc:'「必須」改成「可以」。阿芬能選擇不開門，兩聲都會停。',cost:'免費示範一次，不扣鹽、體力或充能',hit:9});
+  return list;
+ }
+ if(!f.used.includes('block'))list.push({id:'block',name:'封門',desc:'擋住一手，計數退一格。本場一次。',tick:-1,cost:'免費'});
+ if(!f.used.includes('令')&&['water','address','stairs'].includes(id)){
+  list.push({id:'order',name:'夏禾・改令',desc:'讓「必須」變成「可以」，解除這次強制，立即清場。',cost:'充能 1 ＋ 體力 1',hit:9,card:'令',charge:1,energy:1});
+ }
+ const cond=id==='address'?'零點':id==='stairs'?'腳步響起':'雨聲裡';
+ const patch=pack(s).find(i=>i.def==='patch');
+ changes[id].forEach(([obj,word,desc,eff],idx)=>{
+  if(!s.words.includes(word)||eff.card&&f.used.includes(eff.card)||eff.group&&f.left===1||eff.boost&&f.boost)return;
+  const row={name:word==='聚'&&obj==='聲音'?'聚・咪咪的誘聲':eff.card?'封・谷雨的封界':word+'・'+obj,desc,cond,obj,word,...eff};
+  for(const delay of [false,true]){
+   if(delay&&(eff.tick!==undefined||eff.hit>=f.left||f.lock))continue;
+   for(const sticker of patch&&!f.lock?[false,true]:[false]){
+    list.push({...row,id:'write'+idx+Number(delay)+Number(sticker),cond:delay?'雨停前':cond,
+     tick:delay?0:eff.tick,lock:delay,money:delay?20:0,charge:sticker?0:1,item:sticker?patch.id:0,
+     cost:(sticker?'貼紙 1':'充能 1')+(delay?' ＋ 20 錢。暫停計數，下一手不能用物品':'')});
+   }
+  }
+ });
+ if(!f.lock)for(const i of pack(s)){
+  if(!({water:['salt'],street:['tape','cell'],address:['cord']}[id]||[]).includes(i.def))continue;
+  const g=goods[i.def];
+  list.push({id:'use'+i.id,name:g.name,desc:i.appraised?g.use:'未鑑定。真貨才有作用，假貨只消耗一手。'+g.use,cost:'用掉 1 件',hit:i.def==='cord'?1:2,item:i.id,unknown:!i.appraised});
+ }
+ if(s.skill==='手速'&&!f.used.includes('swap')&&!f.lock&&f.count>0)list.push({id:'swap',name:'手速・換碎片',desc:'換上備用的門界碎片，計數退兩格，不花一手。',tick:-2,quick:true,cost:'每場一次'});
+ return list.map(a=>({...a,missing:[s.money<(a.money||0)?'缺 20 錢':'',s.charge<(a.charge||0)?'缺 1 充能':'',s.energy<(a.energy||0)?'缺 1 體力':''].filter(Boolean).join('、')}));
+}
+function predict(f,a){
+ const left=a.group?1:Math.max(0,f.left-(a.hit||0));
+ const count=Math.max(0,f.count+(a.tick??1));
+ return {left,count,won:!left,lost:!!left&&count>=f.max};
+}
+function play(s,key){
+ const id=s.at,f=s.fight;
+ let a=actions(s).find(m=>m.id===key);
+ if(!a||a.missing)throw Error('本手無法使用');
+ if(a.item){
+  if(!s.items.find(i=>i.id===a.item).authentic)a={...a,hit:0,name:'假貨失效'};
+  remove(s,a.item);
+ }
+ s.money-=a.money||0;s.charge-=a.charge||0;s.energy-=a.energy||0;
+ s.rep=clamp(s.rep+(a.rep||0));s.erosion=clamp(s.erosion+(a.erosion||0));
+ const p=predict(f,a);
+ f.left=p.left;f.count=p.count;f.turns+=a.quick?0:1;f.lock=!!a.lock;
+ f.used.push(a.card||a.id);
+ if(a.boost)f.boost=a.boost;
+ if(a.id==='hit')f.boost=0;
+ if(a.id==='demo')s.demo=true;
+ if(a.word||a.item||a.id==='order')log(s,'cost'+s.history.length,a.name+' · '+a.cost+(a.rep?'，口碑 '+(a.rep>0?'+':'')+a.rep:'')+(a.erosion?'，侵蝕 +1':''));
+ f.last=a.name+'　'+(a.group?'已聚成一處，現在驅散。':a.boost?'下一手驅散可清兩處。':a.name==='假貨失效'?'沒能攔住。':'還有 '+f.left+' '+fights[id].unit+'。');
+ if(!p.won&&!p.lost)return;
+ if(p.lost&&id!=='water'){
+  encounter(s,id);s.fight.last='計數已滿，還有目標。退回街角重整，這次可以直接驅散。';return;
+ }
+ s.results[id]={turns:f.turns,used:f.used,won:p.won,total:f.total};
+ s.fight=null;
+ if(id==='door')go(s,'silent');
+ if(id==='stairs'){
+  s.words.push('聚');s.charge+=2;s.erosion=clamp(s.erosion+1);s.xp+=20;
+  log(s,'catch','收容折返樓梯，永久詞「聚」、充能 +2、經驗 +20、侵蝕 +1');go(s,'capture');
+ }
+ if(id==='water'){
+  s.visit={won:p.won,fee:fee(s),loss:p.lost?penalty(s,'clock-shop'):''};go(s,'shore');
+ }
+ if(id==='street')go(s,'hush');
+ if(id==='address'){
+  add(s,'plate',0,'巷尾');s.xp+=20;s.erosion=clamp(s.erosion+1);
+  log(s,'address','取回舊門牌，經驗 +20、侵蝕 +1');go(s,'call');
+ }
+}
+function settle(s){
+ if(s.at==='dawn'){
+  s.money+=300;s.xp+=20;s.charge++;s.rep=clamp(s.rep+1);
+  log(s,'visit1','阿芬付清 300 錢，經驗 +20、充能 +1、口碑 +1');
+  s.day=2;s.energy=3;go(s,'report');return;
+ }
+ if(s.at!=='close')throw Error('尚未結算');
+ if(s.pending){
+  const r=s.pending;
+  for(const item of r.items){
+   if(item.out==='退庫')s.items.find(i=>i.id===item.id).state='in_stock';
+   else remove(s,item.id);
+  }
+  s.money+=r.money;s.xp+=r.xp;s.rep=clamp(s.rep+r.rep);
+  s.results.sale=r;s.pending=null;
+  log(s,'sale2',r.result+'，入帳 '+r.money+' 錢，扣除已付成本後淨得 '+r.net+' 錢');
+ }else{
+  const v=s.visit;
+  s.money+=v.fee;
+  if(v.won){s.xp+=20;s.charge++;s.rep=clamp(s.rep+1)}
+  log(s,'visit2','親赴入帳 '+v.fee+' 錢，'+(v.won?'經驗 +20、充能 +1、口碑 +1':'無經驗與充能，'+v.loss));
+ }
+ for(const i of pack(s))i.state='in_stock';
+ go(s,'end');
+}
+const next={intro:'ticket',ticket:'salt',salt:'promise',promise:'door',silent:'stairs',capture:'dawn',report:'shop',shop:'route',shore:'street',hush:'address',call:'close'};
+function ensure(ok){if(!ok)throw Error('這一步已失效')}
+function step(old,command){
+ const s=structuredClone(old),[cmd,arg]=command.split(':'),at=s.at;
+ ensure(command.length<60);
+ if(cmd==='next'){
+  ensure(next[at]);
+  if(at==='ticket'){
+   s.money+=100;add(s,'salt',0,'櫃檯存貨');log(s,'debt','獵人結清舊貨款 +100 錢');
+  }
+  if(at==='promise'){s.energy=0}
+  if(at==='silent'){s.words.push('退','封');s.charge++;log(s,'borrow','收回門框上的舊碎片，取回「退、封」與充能 1')}
+  if(fights[next[at]])encounter(s,next[at]);else go(s,next[at]);
+ }else if(cmd==='settle')settle(s);
+ else if(cmd==='play'){ensure(s.fight);play(s,arg)}
+ else if(cmd==='hint'){
+  ensure(['夏禾','谷雨','咪咪'].includes(arg)&&!s.hints.includes(arg));
+  s.hints.push(arg);
+  if(s.phase==='day'&&at==='shop'&&arg==='夏禾'){
+   for(const i of s.items)if(i.source==='獵人')i.appraised=true;
+  }
+ }else if(cmd==='back'){
+  ensure(at==='route');for(const i of s.items)i.state='in_stock';
+  go(s,'shop');
+ }else if(at==='shop'){
+  if(cmd==='skill'){
+   ensure(!s.skill&&s.xp>=40&&['膽識','記憶','手速'].includes(arg));s.skill=arg;
+  }else if(cmd==='upgrade'){
+   ensure(s.level===1&&s.money>=300);
+   s.money-=300;s.level++;s.energy++;log(s,'level','花 300 錢掛上招牌，店升至 2 級');
+  }else if(cmd==='buy'){
+   const g=goods[arg];ensure(g&&g.price>0&&s.money>=g.price&&(arg!=='patch'||s.level===2));
+   s.money-=g.price;add(s,arg,g.price,'進貨');log(s,'buy'+s.serial,'進貨 '+g.name+' −'+g.price+' 錢');
+  }else if(cmd==='offer'){
+   const seen=s.hints.includes('夏禾'),cost=seen?price(s):35;
+   ensure(s.hunter==='offer'&&s.money>=cost);s.money-=cost;s.hunter='sold';
+   add(s,'salt',cost,'獵人',!!randomIndex(s.seed,'hunter',2),seen);
+   log(s,'offer','向獵人收購粗鹽 −'+cost+' 錢');
+  }else ensure(false);
+ }else if(at==='route'){
+  if(cmd==='reserve'||cmd==='pack'){
+   const i=s.items.find(i=>i.id===Number(arg));ensure(i&&i.def!=='plate');
+   const state=cmd==='reserve'?'reserved_quest':'carried';
+   if(i.state===state)i.state='in_stock';
+   else{ensure(owned(s,state).length<(cmd==='reserve'?3:capacity(s)));i.state=state}
+  }else if(cmd==='go'){
+   ensure(['sell','visit','sellFind','visitFind'].includes(arg));
+   s.route=arg.startsWith('sell')?'sell':'visit';s.scavenge=arg.endsWith('Find');
+   const group=reserved(s);
+   if(s.route==='sell'){
+    ensure(group.length>0);s.pending=sale(s,group);group.forEach(i=>i.state='sold_pending');
+   }else{group.forEach(i=>i.state='in_stock')}
+   ensure(!s.scavenge||pack(s).length<capacity(s));
+   log(s,'route',s.route==='sell'?'交貨給老周，結果已鎖定':'陪老周守門，親赴鐘錶行');
+   introBattle(s);ensure(s.energy>=0);
+  }else ensure(false);
+ }else ensure(false);
+ s.history.push(command);
+ return s;
+}
+// A replay-checked snapshot rejects even plausible looking saves with missing receipts.
+function decode(raw){
+ try{
+  const x=JSON.parse(raw);
+  if(!x||x.saveVersion!==VERSION||!Number.isSafeInteger(x.seed)||!Array.isArray(x.history)||x.history.length>5000)return null;
+  const copy=x.history.reduce(step,start(x.seed));
+  return JSON.stringify(copy)===JSON.stringify(x)?copy:null;
+ }catch{return null}
+}
+function restore(db,seed){
+ const raw=db.getItem(KEY),state=decode(raw);
+ if(state)return {state};
+ const backup=decode(db.getItem(KEY+'.previous'));
+ if(backup)return {state:backup,message:'存檔不完整，已自動回到上一階段。'};
+ return {state:start(seed),message:raw?'兩份存檔都無法讀取，已回到開頭。':''};
+}
+function save(db,s,command){
+ const newer=step(s,command);
+ const old=JSON.stringify(s);
+ if(s.phase!==newer.phase||s.day!==newer.day||!db.getItem(KEY+'.previous'))db.setItem(KEY+'.previous',old);
+ db.setItem(KEY,JSON.stringify(newer));
+ return newer;
+}
+</script>
+<script>
+'use strict';
+// Self-contained scene placeholders. All shapes share the same storefront perspective.
+function scene(kind, quiet=false){
+ let n=2351;
+ const rand=()=>((n=n*16807%2147483647)/2147483647);
+ const repeat=(count,make)=>Array.from({length:count},(_,i)=>make(i)).join('');
+ const rain=repeat(500,()=>{const x=rand()*1200,y=rand()*680;return '<path stroke="#b2e1ed" opacity="'+(.07+.34*rand())+'" d="M'+x+' '+y+'l-5 '+(8+rand()*34)+'"/>'});
+ const lit=quiet?'#4e737b':'#ffbf73';
+ const street=repeat(9,i=>`<g transform="translate(${i*155-55} ${rand()*120-100})"><rect width="152" height="550" fill="${i%2?'#173141':'#112937'}"/>${repeat(5,j=>`<path d="M0 ${j*95}h152" stroke="#091c29" stroke-width="9"/>${repeat(3,k=>`<rect x="${k*43+16}" y="${12+j*95}" width="32" height="52" fill="${rand()<.14?lit:'#395b67'}" opacity="${.21+rand()*.6}"/>`)}`)}<path d="M6 0v540" stroke="#4f6b6c" stroke-width="4"/></g>`);
+ const shirt=`<g transform="translate(870 18)">
+ <path fill="#091722" d="M-217 660l33-232q1-48 79-81l60-37 102 3 100 50q45 21 54 95l18 202"/>
+ <path fill="#31505b" d="M-194 607l18-198 59-52 72-35 87 6 111 44 44 62 18 194-80-36-271-5Z"/>
+ <path fill="#19313f" d="M-93 323l29-34 122 5 51 43-74 102-65-6Z"/>
+ <path fill="#b2836d" d="M-42 249h88l6 81-23 55-85-44Z"/>
+ <path fill="#704e48" d="M-43 263l7 41 64 46 17-85Z"/>
+ <path fill="#0a1620" d="M-111 267C-143 220-134 83-37 66Q89 40 117 162L136 281 99 352 64 286 2 240-93 337Z"/>
+ <path fill="url(#skin)" d="M-94 161Q-95 128-59 111L49 112 79 185 63 252Q45 290-15 315L-38 311Q-91 280-97 220Z"/>
+ <path fill="#94675c" d="M57 165l-4 78-30 47 41-41 21-69M-36 197l-11 42 14 3-6-6Z"/>
+ <path fill="#633f3e" d="M-49 265q16-10 31 0l-17-2z"/>
+ <path d="M-77 202q10-6 20-2m38-1q19-7 36 4" stroke="#523838" stroke-width="4" fill="none"/>
+ <path d="M-83 190l22-7m43 0 33 7" stroke="#503b3a" stroke-width="4"/>
+ <path d="M-74 204h13m48 0H9" stroke="#b08878" stroke-width="4"/>
+ <path d="M-68 201v5m64-5v5" stroke="#392e31" stroke-width="7"/>
+ <path fill="#101e29" d="M-114 331Q-102 269-129 208Q-154 83-36 60C60 35 115 98 118 161Q122 297 161 340L92 323 99 367Q45 316 60 221L19 139Q25 172 0 191L-9 136Q-29 172-72 184L-52 155Q-81 178-93 179L-92 239-72 320-99 289Z"/>
+ <path fill="#263c49" d="M-132 176Q-126 48-3 58Q93 62 113 138L63 101 81 139 8 93-36 114-33 97-98 149-87 122Z"/>
+ <path fill="none" stroke="#68929d" stroke-width="2" d="M-130 188Q-132 78-44 64M-120 159Q-110 102-67 90M39 70q80 21 82 132l12 84m-32-146 16 135 27 49m-70-164 14 103"/>
+ <path fill="#182f3d" d="M-159 369l56-38 81 87-41 44-102-40 31 109-42 59-20-113Zm212 52 66-87 40 42-17 34 44 54-27 71 1-112Z"/>
+ <path fill="url(#cloth)" stroke="#9bb4bb" stroke-width="2" d="M-119 421l69-42q36-21 81-6l75 48-27 85 53 153h-297l27-122-24-53Z"/>
+ <path fill="#90a9b4" d="M-104 420l54 48-19 119 41-65 20 121 11-172 42 118 20-79 41 106-27-121 14-82-75-28Z"/>
+ <path fill="#405e6b" d="M-68 395q47-27 101-12l-41 65Z"/>
+ <path fill="#e4e9de" d="M-83 387l26-14 48 74-47-13-11 28Zm121-18 38 33-31 64-17-30-37 11Z"/>
+ <path d="M-9 447l-5 180M20 483l46 4-8 36-39-5Z" stroke="#738f9a" stroke-width="3" fill="none"/>
+ <path fill="#ffe1a5" d="M30 486l7-31 37 5-12 28Z"/><path stroke="#9a6643" d="M41 464l24 3m-26 4 23 3"/>
+ ${repeat(4,i=>`<circle cx="-4" cy="${467+i*42}" r="3" fill="#52717b"/>`)}
+ <path fill="#142b37" d="M-208 487l55-18 88 84 154 32 37 75h-328Zm402-26 23 92-61 95-162 4 37-76 94-62 36-67Z"/>
+ <path fill="#b58672" d="M-109 544l35-21 22-42 8-1-6 26 30-29 8 5-20 27 42-21 4 9-39 28 31-6 1 9-54 26-37 15Zm220-25-18-36-22-18-8 5 14 24-43-10-4 9 35 16-45-2 3 10 45 9-34 1 4 9 50 11 27-7Z"/>
+ <path d="M-89 214l1 19m100-24-1 13m85-17 5 42m-172 164-2 25m81 20-6 47m-107-61-4 50m116 45-6 55m74-46-4 25" stroke="#daffff" opacity=".65" stroke-width="2"/>
+ ${repeat(42,()=>`<ellipse cx="${rand()*260-130}" cy="${rand()*270+380}" rx="1.4" ry="${rand()*6+1}" fill="#dafbff" opacity=".65"/>`)}
+ </g>`;
+ const stairs=`<g transform="translate(540 0)"><path fill="#1d3645" d="M0 0H670V680H0Z"/><path fill="#081a26" d="M175 0H520V280H175Z"/>${repeat(15,i=>`<path d="M${170-i*16} ${244+i*30}h${345+i*32}l17 30H${154-i*16}Z" fill="#112535" stroke="#547483" stroke-width="2"/>`)}<path d="M90 0V160L-130 430M538 0V160L690 430" stroke="#090f14" stroke-width="19" fill="none"/><path stroke="#cee6cf" stroke-width="9" d="M247 81h196"/><rect x="295" y="146" width="93" height="61" rx="4" fill="#42675e"/><text x="341" y="189" text-anchor="middle" font-size="36" fill="#d9e6db">2F</text></g>`;
+ const door=`<g transform="translate(695 55)"><rect width="362" height="519" fill="#091a25" stroke="#496978" stroke-width="13"/><path fill="url(#glass)" d="M19 20h324v318H19z"/><path d="M20 170h321M181 20v317" stroke="#112532" stroke-width="9"/>${quiet?'':'<path fill="#0c2029" opacity=".88" d="M79 338l19-59 46-19q-50-122 33-123 79 0 53 123l48 30 14 48Z"/>'}<rect x="307" y="355" width="13" height="75" fill="#b69b77"/><path stroke="#acddd8" d="M-72 527l148-6 183 4 156-5m-405 23 169-6 103 4" stroke-width="3"/></g>`;
+ const sign=(x,y,num)=>`<g transform="translate(${x} ${y}) rotate(-5)"><rect width="150" height="95" rx="7" fill="#1f494b" stroke="#98b2a6" stroke-width="4"/><text x="75" y="70" font-family="serif" font-size="67" fill="#dde5c9" text-anchor="middle">${num}</text></g>`;
+ const object=kind==='clock'?`<g transform="translate(870 276)"><circle r="183" fill="#594539" stroke="#aa8056" stroke-width="13"/><circle r="158" fill="#d5c6a7"/><path d="M-152 44Q-74 17 6 44T152 44A158 158 0 0 1-152 44" fill="#59838a"/>${repeat(60,i=>`<path d="M0-148v${i%5?8:19}" stroke="#232e33" stroke-width="${i%5?2:5}" transform="rotate(${i*6})"/>`)}<path d="M-74-38 0 0 23-124" stroke="#26323a" stroke-width="10" fill="none"/><path d="M13-30-44 121" stroke="#9f4732" stroke-width="4"/></g>`:kind==='fen'?shirt:kind==='stairs'?stairs:kind==='address'?door+sign(772,150,'17')+sign(866,239,'17½'):kind==='door'||kind==='water'?door:kind==='phone'?`<g transform="translate(718 194) rotate(-7)"><rect x="24" y="66" width="284" height="230" rx="25" fill="#38505c"/><rect x="80" y="100" width="167" height="46" fill="#a7c3a6"/><text x="163" y="132" font-size="22" text-anchor="middle" fill="#123033">夜雨寄物所</text>${repeat(12,i=>`<rect x="${91+i%3*52}" y="${160+Math.floor(i/3)*29}" width="39" height="20" fill="#132836"/>`)}<path d="M0 91Q-26-30 172-27T328 89h-82l-15-49-131-2-14 53Z" fill="#0a1621" stroke="#627884" stroke-width="4"/></g>`:kind==='salt'?`<path fill="#ccbc9d" d="M766 208l-37 203 62 58 204-29-25-252Z"/><path stroke="#625749" stroke-width="4" d="M769 231l205-19"/><text x="852" y="339" fill="#665138" font-size="58" font-family="serif" text-anchor="middle">粗 鹽</text>${repeat(180,()=>`<circle cx="${rand()*440+648}" cy="${rand()*40+443}" r="${rand()*3}" fill="#fff5dc"/>`)}`:kind==='street'&&!quiet?repeat(3,i=>sign(599+i*200,205+i%2*61,15+2*i)):'';
+ return `<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 680" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#254a5e"/><stop offset="1" stop-color="#8cbbbe"/></linearGradient>
+ <linearGradient id="skin" x2="1" y2=".2"><stop stop-color="#efcaa6"/><stop offset="1" stop-color="#b88879"/></linearGradient>
+ <linearGradient id="cloth" x2=".9" y2=".6"><stop stop-color="#dee7da"/><stop offset="1" stop-color="#88a4b1"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="${lit}" stop-opacity=".54"/><stop offset="1" stop-color="${lit}" stop-opacity="0"/></radialGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <rect width="1200" height="680" fill="url(#glass)"/>${street}
+ <path fill="#142938" d="M0 449h1200v231H0Z"/>
+ ${repeat(180,()=>`<path d="M${rand()*1200} ${rand()*240+443}h${rand()*104}" stroke="${rand()<.2?lit:'#a0d0cd'}" opacity="${rand()*.4}"/>`)}
+ <path d="M0 0Q796 200 1210 52M290 0Q660 272 1201 92" stroke="#071620" stroke-width="5" fill="none"/>
+ <path d="M529 0v680M1088 0v680M0 427h1200" stroke="#0d212c" stroke-width="30"/>
+ ${quiet?'':rain}
+ <rect x="609" y="45" width="63" height="232" fill="#954939" stroke="#dba569" stroke-width="3"/>
+ <text x="642" y="89" writing-mode="vertical-rl" letter-spacing="13" font-size="30" fill="#ffe2ac">${['clock','water'].includes(kind)?'鐘錶修理':kind==='phone'||kind==='salt'?'夜雨寄物':'自助洗衣'}</text>
+ <circle cx="640" cy="155" r="185" fill="url(#glow)"/>
+ <path fill="#10202b" d="M0 530l1200-97v247H0Z" opacity="${kind==='salt'||kind==='phone'?1:0}"/>
+ ${object}
+ <path d="M1125 0v95" stroke="#0e161c" stroke-width="7"/><path d="M1067 119l36-42h44l40 42Z" fill="#101d26"/><path d="M1084 119h87" stroke="#ffdf90" stroke-width="6"/><circle cx="1129" cy="126" r="165" fill="url(#glow)"/>
+ <rect width="100%" height="100%" filter="url(#grain)" opacity=".105" style="mix-blend-mode:screen"/>
+ </svg></div>`;
+}
+const $=id=>document.getElementById(id),modal=$('modal'),page=$('page');
+const seed=()=>Math.floor(Math.random()*0x7fffffff);
+let s,store,chosen='',feedback='',volatile=false;
+try{
+ store=window.localStorage;
+ const saved=restore(store,seed());s=saved.state;
+ $('warning').textContent=saved.message||'';
+ if(saved.message)store.setItem(KEY,JSON.stringify(s));
+}catch{
+ volatile=true;const memory=new Map();store={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
+ s=s||start(seed());$('warning').textContent='瀏覽器未開放儲存，這局只能在本頁繼續。';
+}
+const btn=(text,cmd,style='',off=false)=>`<button class="${style}" data-ui="${cmd}" ${off?'disabled':''}>${text}</button>`;
+const main=(t,c='next',off=false)=>btn(t,c,'main',off);
+const row=html=>'<div class="row">'+html+'</div>';
+const bar=html=>'<div class="actions">'+html+'</div>';
+const panel=html=>'<section class="panel">'+html+'</section>';
+const detail=(name,html,open=false)=>`<details ${open?'open':''}><summary>${name}</summary>${html}</details>`;
+const note=html=>'<div class="note">'+html+'</div>';
+const label=html=>'<div class="label">'+html+'</div>';
+const slip=(name,rule)=>'<div class="paper"><small>'+name+'</small><strong>'+rule.replace('必須','<mark>必須</mark>')+'</strong></div>';
+const speak=(who,line)=>'<div class="speaker">'+who+'</div><blockquote class="quote">「'+line+'」</blockquote>';
+const trio=(a,b,c)=>'<div class="talk">'+[a,b,c].map((t,i)=>'<div><span>'+['夏禾','咪咪','谷雨'][i]+'</span>'+t+'</div>').join('')+'</div>';
+const story=(art,where,title,copy,button,quiet=false)=>scene(art,quiet)+'<section class="story">'+label(where)+'<h1>'+title+'</h1>'+copy+bar(button)+'</section>';
+const board=(art,where,title,story,body)=>'<div class="board"><section class="left">'+scene(art)+label(where)+'<h1>'+title+'</h1>'+story+'</section><section class="right">'+body+'</section></div>';
+const meta=()=>'<div class="stats">'+['店面 '+s.level+' 級',s.money+' 錢','體力 '+s.energy+' / '+limit(s),'充能 '+s.charge,'口碑 '+s.rep,'侵蝕 '+s.erosion,'經驗 '+s.xp].map(t=>'<span>'+t+'</span>').join('')+'</div>';
+const cash=n=>n>0?'+'+n:String(n);
+const itemName=i=>goods[i.def].name+(!i.appraised?'（未鑑定）':!i.authentic?'（假貨）':'');
+const listItems=items=>items.length?items.map(i=>'<p><b>'+itemName(i)+'</b>　'+(i.appraised&&!i.authentic?'沒有作用。':goods[i.def].use)+'</p>').join(''):'沒有物品';
+const visitor='老周的太太在鐘錶行後房養病。門外的積水伸出一隻手，正摸向門栓。他想在零點前把水擋在外頭。';
+const priceNote=()=>s.rep<=3?'（口碑偏低，委託金已減兩成）':'';
+const lossText='失敗照付委託金，無經驗、無充能。只遺失一件隨身消耗品，沒帶就扣 30 錢，錢不足才改扣 1 口碑。';
+const journal=()=>'<ol class="log">'+s.transactions.map(t=>'<li>'+t.label+'</li>').join('')+'</ol>';
+function book(){
+ openModal('寄物所帳簿',meta()+'<p class="notice">詭異入侵約一個月。我們四個原本只替街坊保管行李。現在，他們連不敢帶回家的東西也交給我們。</p>'+
+ note('你是店主。姊妹各有本業，改字的力量借自收容物。這局只存在本機瀏覽器。')+
+ (s.words.length?'<p>已取得永久詞　<b>'+s.words.join('、')+'</b></p>':'')+
+ (s.skill?'<p>本次成長　'+s.skill+'</p>':'')+
+ detail('庫存與去向',s.items.map(i=>'<p>'+({reserved_quest:'預留',sold_pending:'已交貨',carried:'隨身',in_stock:'在庫'}[i.state])+' ｜ '+itemName(i)+' · '+i.source+'<br>'+note(i.appraised&&!i.authentic?'沒有作用。':goods[i.def].use)+'</p>').join('')||'空')+
+ detail('收支與收容紀錄',journal()||'')+bar(btn('從頭開始','restart','ghost')+main('回到現場','cancel')));
+}
+function hints(lines){
+ return detail('聽姊妹的觀察　·　不花一手',Object.entries(lines).map(([who,text])=>s.hints.includes(who)?'<p><b>'+who+'</b>　'+text+'</p>':btn(who,'hint:'+who,'ghost')).join(' ')+note('每人每晚一次，出牌另計。'));
+}
+function pageStory(){
+ switch(s.at){
+ case 'intro':return story('fen','第一天　午後  ·  寄物所','替阿芬守一晚',
+ '<p>洗衣店的晚班店員阿芬，抱著一件滴水的白襯衫進了店。水滴落在櫃檯上，慢慢往她手邊爬。</p>'+
+ speak('阿芬','那台洗衣機早就拔了插頭，這件衣服還在裡面轉。今晚十二點，能不能陪我守著門？'),main('看看襯衫口袋'));
+ case 'ticket':return story('fen','第一天　午後  ·  洗衣店的委託','誰得替它開門？',
+ '<p>你從胸前口袋抽出一張紙。襯衫濕透了，紙卻是乾的。</p>'+slip('取件單　／　取件時間  00:00','取件者到店時，保管人必須開門。')+
+ trio('這張單子把開門的人也寫死了。','她一直把右手藏在口袋裡。','沒寫取件者得是人。'),main('先試試粗鹽'));
+ case 'salt':return story('salt','第一天　傍晚  ·  櫃檯','這一圈鹽，兩邊都擋',
+ '<p>你拿櫃檯上剩的幾粒鹽，沿杯底畫了一圈。那滴水在鹽線前停住了。你想把杯子推出去，也推不動。</p>'+
+ slip('粗鹽　／　撒完用掉一包','沿門檻撒一圈，今晚誰也跨不過，包括我們。')+
+ '<p>阿芬還得開前門讓我們進店。今晚先留著這包鹽，我們陪她去。</p>',main('跟阿芬約好碰面'));
+ case 'promise':return story('street','第一天　黃昏  ·  洗衣店門口','陪阿芬守到零點',
+ '<p>詭異闖進這條街快一個月了。我們四個普通人，把寄物櫃檯改成了收容小店。現在得靠收來的東西，改掉紙上的字。</p>'+
+ speak('夏禾','我帶了張舊貼紙。等字浮出來，讓你改一次。')+
+ '<div class="notice">今晚親赴守門，接著走後梯回家。用完今天的 3 格體力，粗鹽留在店裡。</div>'+note('獵人剛結清舊貨款，已收 100 錢。'),main('陪阿芬進洗衣店'));
+ case 'silent':return story('door','第一晚　零點  ·  洗衣店',s.demo?'整條街，忽然靜了':'門外沒聲音了',
+ (s.demo?slip('取件單　／　墨跡還沒乾','取件者到店時，保管人<mark>可以</mark>開門。'):'<p>你驅散了最後一聲催促。門把鬆了。</p>')+
+ speak('阿芬','那我就不開了。')+'<p>她慢慢鬆開手。門外的積水退下去，後樓梯卻響起兩串腳步。</p>'+note('收回門框上的碎片，帶著「退」和「封」上樓，充能 +1。'),main('從後梯離開'),true);
+ case 'capture':return story('stairs','第一晚　零點過後  ·  收容','把折返樓梯收進掌心',
+ '<p>最後一串腳步縮進樓層牌。牌子揭下來，只剩下薄薄一片。阿芬的腳終於踩上了一樓。</p>'+
+ slip('收容成功　／　永久詞　＋ 2 充能','聚　把散開的東西拉回一處。')+
+ speak('咪咪','要是有好幾個聲音一起喊，我就能把它們領到同一扇門。')+note('「聚」永久保留。使用時只付充能或貼紙。'),main('帶著「聚」回店'),true);
+ case 'dawn':return story('fen','第二天　清晨  ·  結帳','阿芬來還那張單子',
+ speak('阿芬','昨晚我終於睡著了。今早水痕從我門前一路拐進鐘錶行，老周也跟著我來了。')+
+ '<div class="notice">委託金 300 錢，經驗 +20、充能 +1、口碑 +1。今天體力回滿。</div>',main('收下委託金','settle'),true);
+ case 'report':return story('clock','第二天　上午  ·  鐘錶行的委託','替老周擋住門外的水',
+ '<p>鐘錶行老闆老周從懷裡取出一只掛鐘。秒針走一步，玻璃裡的水就升高一格。</p>'+
+ speak('老周','我太太在後房養病。門口那灘水裡，有隻手在摸門栓。能不能教我怎麼擋，或陪我回去？')+
+ '<div class="notice">把粗鹽交給他，或親赴鐘錶行。兩條路都不用升級。</div>',main('看看手上有什麼'));
+ case 'shore':return story('water','第二晚　鐘錶行  ·  親赴',s.visit.won?'水裡的手縮回去了':'水漫過了門檻',
+ (s.visit.won?speak('老周',s.results.water.used.some(a=>a.startsWith('use'))?'前門走不了，我去開後巷的鎖。':'你聽，水都往外流了。'):speak('老周','我把後房鎖了。你們先去看看外面。'))+
+ '<div class="notice">章末入帳 '+s.visit.fee+' 錢。'+(s.visit.won?'經驗 +20、充能 +1、口碑 +1。':'無委託經驗與充能。已'+s.visit.loss+'，沒有其他扣罰。')+'</div>',main('循著叫門聲出去'),true);
+ case 'hush':{
+  const r=s.results.street;
+  return story('street','第二晚　雨巷  ·  '+r.total+' 群叫門聲','整條街的叫門聲同時斷掉',
+   '<p>門後的人把手從鎖上拿開。雨還在下，這回只聽得見屋簷滴水。</p>'+
+   slip('這一戰　／　實際用了 '+r.turns+' 手',r.used.includes('誘聲')?'聚成一群之後，一次驅散就夠了。':'逐群驅散要 '+r.total+' 手。用「聚」再驅散只要 2 手。')+
+   '<p>谷雨忽然拉住你。巷尾那塊門牌，剛剛明明在街口。</p>',main('去巷尾確認門牌'),true);
+ }
+ case 'call':return story('address','第二晚　零點  ·  巷尾','多出來的半號',
+ '<p>十五號、十七號、十七號半。多出來的那一戶，只有門牌，沒有門。</p>'+slip('舊門牌背面　／　新刻的兩行字','換址完成。螺絲已換新。')+
+ speak('谷雨','昨天的拓印沒有第二行。')+'<p>有人一直在維護這些地址。那麼，誰在寫規則？</p>',main('把舊門牌帶回店裡'));
+ case 'close':return story('phone','第二晚　打烊  ·  寄物所','櫃檯的電話響了',
+ '<p>你把門牌放上櫃檯。話筒就在眼前，電話線還繞在指間。</p>'+slip('來電顯示','夜雨寄物所')+'<p>是店裡自己的號碼。</p>',main('結清這兩晚的帳','settle'),true);
+ }
+}
+function shop(){
+ const seen=s.hints.includes('夏禾'),cost=seen?price(s):35;
+ const offers=Object.entries(goods).filter(([id,g])=>g.price&&(s.level===2||id!=='patch')).map(([id,g])=>panel(
+  row('<h3>'+g.name+'</h3>'+btn('進貨 '+g.price+' 錢','buy:'+id,'',s.money<g.price))+
+  '<p>'+g.use+'</p>'+note('在庫 '+s.items.filter(i=>i.def===id).length+' 件')+
+  detail('貨物標籤',g.main+' ／ '+g.sub.join('、')+'　強度 '+g.power+(g.counter?'　相剋 '+g.counter:'')))).join('');
+ return '<section class="wide">'+label('第二天　白天  ·  寄物所')+'<h1>替老周擋住門外的水</h1>'+
+ '<p class="lead">'+visitor+'</p>'+bar(main('選擇交貨或親赴')+note('可直接出發，也能先在下方進貨。'))+
+ meta()+(feedback?'<div class="notice" role="status">'+feedback+'</div>':'')+
+ '<div class="grid">'+panel('<h3>店面名聲　'+(s.level===1?'街坊小店':'已掛上招牌')+'</h3>'+
+ (s.level===1?'<p>花 300 錢掛招牌。獵人肯送修正貼紙來，人手多了，今晚體力由 3 變 4，親赴也能順路搜刮。</p>'+btn('掛招牌 −300 錢','upgrade','',s.money<300):'<p>多一格體力，修正貼紙已上架。親赴後還有 1 格可用。</p>'))+
+ panel('<h3>昨晚的經驗　'+s.xp+' / 40</h3>'+(s.skill?'<p>已選'+s.skill+' +1。</p>':'<p>可挑一項，也能保留。膽識多看一條規則，記憶多帶一件，手速能在戰鬥中換一次碎片。</p>'+['膽識','記憶','手速'].map(a=>btn(a+' +1','skill:'+a,'ghost')).join(' ')))+'</div>'+
+ '<h2>獵人帶來的貨</h2>'+panel('<h3>粗鹽　'+(seen?(randomIndex(s.seed,'hunter',2)?'真貨':'假貨')+' · 底價 '+price(s)+' 錢':'未鑑定')+'</h3><p>'+goods.salt.use+'</p>'+
+ (s.hunter==='offer'?btn('收購 '+cost+' 錢','offer','',s.money<cost):'已收購')+' '+(seen?'夏禾已驗過這包鹽。':btn('請夏禾鑑定議價','hint:夏禾','ghost')))+
+ '<h2>補貨　<span class="gold">'+s.money+' 錢</span></h2><div class="grid">'+offers+'</div>'+
+ detail('聽聽另外兩人的觀察',['咪咪','谷雨'].map((a,i)=>s.hints.includes(a)?'<p><b>'+a+'</b>　'+(i?'水線在門外。修鐘的側門沒水痕。':'他一提到後房，就摸口袋裡的鑰匙。')+'</p>':btn(a,'hint:'+a)).join(' '))+
+ bar(main('整理交貨和背包'))+'</section>';
+}
+function receipt(r){
+ return '<h3 class="'+(r.grade<2?'bad':'good')+'">'+r.fit+'　'+r.result+'</h3>'+
+ (r.grade===0?'<p class="bad">這件東西可能讓事情更糟。水會灌進店裡，整組都會遺失。</p>':'')+
+ '<p>入帳 '+r.money+' 錢，扣掉已付成本 '+r.cost+'，淨得 <b>'+r.net+' 錢</b>。經驗 +'+r.xp+'、充能 +0、口碑 '+cash(r.rep)+'。</p>'+
+ note(r.items.map(i=>i.name+' '+i.out).join('、'))+
+ detail('核對判定','委託需要門界，副標籤為雨、地址。標籤 '+cash(r.tag)+'，強度 '+r.power+'，難度 3，總分 '+r.score+'。');
+}
+function forecast(){
+ const group=reserved(s);
+ if(!group.length)return '<p>先把一件物品標為「交給老周」，就會顯示結果。最多三件。</p>';
+ if(group.some(i=>!i.appraised))return '<p class="bad">未鑑定，判定未知。假貨沒有強度，可能零收入、口碑 −1，嚴重時整組遺失。</p>'+note('成功入帳 '+fee(s)+' 錢，經驗 +10，無充能。最多損失成本 '+group.reduce((n,i)=>n+i.cost,0)+' 錢。');
+ return (group.some(i=>i.def==='salt'&&i.authentic)?'<p>教老周沿門檻撒一圈，封住前門。鹽用掉，今晚只能走後巷。</p>':'')+receipt(sale(s,group));
+}
+function route(){
+ const group=reserved(s),bag=pack(s);
+ return '<section class="wide">'+label('第二天　黃昏  ·  鐘錶行')+'<h1>把東西交給老周，還是陪他去？</h1><p class="lead">'+visitor+'</p>'+
+ '<p>選「交給老周」先看效果，選「自己帶」放進背包。確認出發前都可以改。</p>'+
+ '<div class="stack">'+s.items.map(i=>panel(row('<h3>'+itemName(i)+'　'+noteInline(i.source+' · 成本 '+i.cost)+'</h3>'+
+ '<div>'+btn(i.state==='reserved_quest'?'✓ 已預留':'交給老周','reserve:'+i.id,i.state==='reserved_quest'?'pick':'',group.length>=3&&i.state!=='reserved_quest')+' '+btn(i.state==='carried'?'✓ 已攜帶':'自己帶','pack:'+i.id,i.state==='carried'?'pick':'',bag.length>=capacity(s)&&i.state!=='carried')+'</div>')+
+ '<p>'+(i.appraised&&!i.authentic?'假貨，擋不住水。':goods[i.def].use)+'</p>')).join('')+'</div>'+
+ note('背包 '+bag.length+' / '+capacity(s)+'　·　'+s.level+' 級店，今晚 '+s.energy+' 格體力，其中 2 格留給全街。'+priceNote())+
+ '<div class="grid">'+panel('<h2>交貨　·　省 1 格體力</h2>'+forecast()+
+ '<p>老周自己守店，你直接處理街上的叫門聲。結果在出發時鎖定，章末結帳。</p>'+main('預覽交貨','preview:sell',!group.length))+
+ panel('<h2>親赴　·　用 1 格體力</h2><p>到鐘錶行擋水，再處理叫門聲。成功得 <b>'+fee(s)+' 錢</b>、經驗 +20、充能 +1、口碑 +1。</p><p>'+lossText+'</p>'+main('預覽親赴','preview:visit'))+'</div>'+
+ btn('回店補貨，清空預留與背包','back','ghost')+'</section>';
+}
+function noteInline(t){return '<span class="note">'+t+'</span>'}
+function previewRoute(mode){
+ const sell=mode==='sell',spare=s.energy-(sell?2:3),canFind=spare>0&&pack(s).length<capacity(s);
+ openModal(sell?'把預留物品交給老周':'親自陪老周守門',
+ (sell?forecast():'<p>取消所有交貨預留，預留品留在店裡。成功收 '+fee(s)+' 錢、經驗 +20、充能 +1、口碑 +1。</p><p>'+lossText+'</p>')+
+ '<div class="notice">出門後還有 '+spare+' 格體力。'+(canFind?'可用 1 格順路搜刮，拿一卷錄音帶，或留著改令。':spare?'背包已滿。':'不影響驅散與「聚」。')+'</div><h3>背包</h3>'+listItems(pack(s))+
+ note('確認後鎖定路線，章末結算。')+bar(btn('再想想','cancel')+main(sell?'確認交貨':'確認親赴','go:'+mode))+
+ (canFind?bar(btn('確認'+(sell?'交貨':'親赴')+'，並搜刮錄音帶 −1 體力','go:'+mode+'Find')):''));
+}
+function outcome(a){
+ const p=predict(s.fight,a);
+ if(a.unknown)return '未鑑定，若無效則計數 +1，滿格仍有目標就失敗。';
+ if(p.won)return '本手清場。';
+ if(p.lost)return '<span class="bad">'+(s.at==='water'?'本手會讓水漫進店，親赴失敗。':'仍有目標，計數到頂，會重打本場，已付費用不退。')+'</span>';
+ return '剩 '+p.left+' '+fights[s.at].unit+'，計數變成 '+p.count+' / '+s.fight.max+'。';
+}
+function move(a,highlight=false){
+ return `<button class="option ${highlight?'special':''}" data-ui="move:${a.id}" ${a.missing?'disabled':''}><strong>${a.name}</strong><span>${a.desc} ${a.cost}。${a.missing||outcome(a)}</span></button>`;
+}
+function fight(){
+ const f=s.fight,id=s.at,d=fights[id],moves=actions(s);
+ const combo=moves.find(a=>a.card==='誘聲'&&!a.item);
+ const recommended=combo&&!combo.missing?combo:moves.find(a=>a.card==='誘聲'&&!a.missing);
+ const opening=id==='door';
+ const options=opening?[moves[1],moves[0]]:[recommended,moves[0]].filter(Boolean);
+ const edits=moves.filter(a=>a.word&&!a.lock&&!a.item);
+ const extras=moves.filter(a=>!options.includes(a)&&!a.word);
+ const left='<p class="lead">'+d.line+'</p>'+slip(d.object,d.rule)+
+ (s.skill==='膽識'?slip('同時看見的第二條規則','最後一處消失時，計數立即停止。'):'');
+ return board(id,'第'+(s.day===1?'一':'二')+'晚　·　'+d.place,d.title,left,
+ (opening?'<h2>選一招守住門</h2><p class="note">點一下看結果，確認才會出手。</p>':'')+row('<h3>還有 <b>'+f.left+'</b> '+d.unit+'</h3><span>已用 '+f.turns+' 手　計數 '+f.count+' / '+f.max+'</span>')+
+ (id==='street'?'<div class="sounds" aria-hidden="true">'+Array.from({length:f.total},(_,i)=>'<span class="'+(i<f.left?'live':'')+'">'+(i<f.left?(f.left===1&&f.used.includes('誘聲')?'同一扇門':['街口','騎樓','巷尾','側門'][i]):'靜')+'</span>').join('')+'</div>':'')+
+ note(opening?'兩聲都消失，門就守住了。':'先清場就成功。計數滿時若還有目標，'+(id==='water'?'老周的委託才算失敗。':'要重試這一場。'))+
+ (f.last?'<div class="notice" role="status">'+f.last+'</div>':'')+
+ '<div class="stack">'+options.map((a,i)=>move(a,!i&&a.id!=='hit')).join('')+'</div>'+
+ (opening?'':(edits.length?btn('改寫規則　'+[...new Set(edits.map(a=>a.word))].join(' ／ '),'write'):'')+
+ '<div class="stats"><span>充能 '+s.charge+'</span><span>隨身貼紙 '+pack(s).filter(i=>i.def==='patch').length+'</span><span>餘力 '+s.energy+'</span></div>'+
+ (extras.length?detail('其他手段與隨身物品','<div class="stack">'+extras.map(a=>move(a)).join('')+'</div>',extras.some(a=>a.item)):'')+
+ hints({夏禾:id==='street'?'看「分頭」，能改的是聲音的去向。':'先看動作，能退的東西就不必硬擋。',咪咪:id==='stairs'?'阿芬每走一步，都先回頭看一眼。':'街坊還在裡面，沒人敢出來。',谷雨:id==='address'?'門牌換了，螺絲孔還在原處。':'看清期限，最後一手也來得及。'})));
+}
+function confirmMove(a){
+ const editing=!!a.word;
+ const detailText=a.id==='demo'?slip('改令預覽　／　只改這一次','取件者到店時，保管人<mark>可以</mark>開門。'):'';
+ const p=predict(s.fight,a);
+ openModal(a.name,detailText+'<p>'+a.desc+'</p><p class="gold">'+a.cost+'</p><div class="notice">'+outcome(a)+'</div>'+
+ (s.at==='water'&&(p.lost||a.unknown)?note(lossText):'')+
+ bar(btn('取消','cancel')+main(editing?'確認改寫':'確認'+a.name.split('・').at(-1),'play:'+a.id,!!a.missing)));
+}
+function writeRule(key){
+ const all=actions(s).filter(a=>a.word);
+ const a=all.find(m=>m.id===key)||all[0];
+ const select=(field,arr)=>'<select aria-label="'+({word:'動作',cond:'條件',obj:'對象',item:'支付'}[field])+'" data-field="'+field+'">'+[...new Set(arr.map(m=>m[field]))].map(v=>'<option value="'+v+'" '+(v===a[field]?'selected':'')+'>'+(field==='item'?(v?'貼紙':'充能'):v)+'</option>').join('')+'</select>';
+ const same=all.filter(m=>m.obj===a.obj&&m.word===a.word);
+ const examples=all.filter(m=>!m.lock&&!m.item).map(m=>btn(m.word+'・'+m.obj,'pair:'+m.id,m.word===a.word&&m.obj===a.obj?'pick':'ghost')).join(' ');
+ chosen=a.id;
+ openModal('改寫'+fights[s.at].object,note('先選一組看效果。下方可以換條件、對象和動作，確認才會出手。')+'<div class="words">'+examples+'</div>'+
+ '<div class="words">'+select('cond',same)+select('obj',all)+select('word',all.filter(m=>m.obj===a.obj))+'</div>'+
+ slip('套用後',a.cond+'，'+a.obj+'<mark>'+a.word+'</mark>。')+
+ '<p class="notice">'+a.desc+' '+outcome(a)+'</p>'+
+ '<div class="words">'+select('item',same.filter(m=>m.cond===a.cond))+'</div><p class="gold">'+a.cost+'</p>'+
+ note('現有 '+s.charge+' 充能、'+s.money+' 錢。詞會保留。')+
+ (a.missing?'<p class="bad">'+a.missing+'</p>':'')+
+ (s.at==='water'&&predict(s.fight,a).lost?note(lossText):'')+
+ bar(btn('取消','cancel')+main('確認改寫','play:'+a.id,!!a.missing)));
+}
+modal.addEventListener('change',e=>{
+ const all=actions(s).filter(a=>a.word),a=all.find(m=>m.id===chosen);
+ const field=e.target.dataset.field;
+ const options=all.filter(m=>String(m[field])===e.target.value);
+ const score=m=>16*(m.obj===a.obj)+8*(m.word===a.word)+4*(m.cond===a.cond)+2*(m.item===a.item)+!m.missing;
+ writeRule(options.sort((x,y)=>score(y)-score(x))[0].id);
+});
+function ending(){
+ const r=s.results.sale,v=s.visit,t=s.results.street;
+ const line=r?(r.grade>=2?'門栓沒動。她說，今晚終於聽見鐘在走了。':r.grade===0?'水淹進後房。人都撤出來了，店裡的鐘全停了。':'我把她扶上樓了。水還在樓下。'):v.won?'謝謝你陪我守住這道門。':'鐘錶行進了水，還好人都出來了。';
+ return '<section class="wide">'+label('兩晚完  ·  寄物所')+'<h1>零點取件</h1>'+speak('老周留下的話',line)+
+ '<div class="grid">'+panel('<h2>第一晚　阿芬</h2><p>守住洗衣店，收入 300 錢。'+(s.demo?'改令免付一次，':'用驅散擋下假聲，')+'收容折返樓梯，永久取得「聚」。</p>')+
+ panel('<h2>第二晚　老周 · '+(r?'交貨':'親赴')+'</h2>'+(r?receipt(r):'<p>入帳 '+v.fee+' 錢。'+(v.won?'守住鐘錶行。經驗 +20、充能 +1、口碑 +1。':'沒守住。無委託經驗或充能，只'+v.loss+'。')+'</p>'))+'</div>'+
+ '<p class="notice">叫門聲共 '+t.total+' 群，這次用了 '+t.turns+' 手。'+(t.used.includes('誘聲')?'逐群驅散要 '+t.total+' 手。':'試試先「聚」再驅散，兩手就能清場。')+'</p>'+
+ meta()+'<p>永久詞　'+s.words.join('、')+'　·　'+(s.level===2?'掛上招牌':'保留小店')+'</p>'+detail('兩晚收支與收容',journal(),true)+bar(main('重玩兩晚','restart'))+'</section>';
+}
+function openModal(title,html){
+ modal.innerHTML='<h2 id="dialogTitle">'+title+'</h2>'+html;
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+function render(keep=false){
+ const y=window.scrollY,open=Array.from(page.querySelectorAll('details')).map(x=>x.open);
+ const day=['dawn','report','shop','route','water','shore','street','hush','address','call','close','end'].includes(s.at)?'第二天':'第一天';
+ const part=({day:'白天',night:'夜間',dusk:'黃昏',settlement:'結帳'})[s.phase];
+ $('period').innerHTML=day+'<i></i>'+part;
+ page.innerHTML=s.fight?fight():s.at==='shop'?shop():s.at==='route'?route():s.at==='end'?ending():pageStory();
+ const n=s.at==='end'?4:day==='第一天'?(s.phase==='night'?2:1):s.phase==='night'||s.at==='close'?4:3;
+ $('foot').innerHTML='<span>'+day+' · '+part+'　'+[1,2,3,4].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span><span>'+(volatile?'暫存於本頁':s.history.length?'已自動儲存':'入侵後約一個月')+'</span>';
+ if(keep){page.querySelectorAll('details').forEach((x,i)=>x.open=!!open[i]);window.scrollTo(0,y)}
+ else{window.scrollTo(0,0);page.focus({preventScroll:true})}
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-ui]');
+ if(!button||button.disabled)return;
+ const cmd=button.dataset.ui,[action,arg]=cmd.split(':');
+ if(cmd==='cancel')return modal.close();
+ if(cmd==='book')return book();
+ if(cmd==='restart')return openModal('重新開始這兩晚？','<p>本機目前的進度與上一階段備份都會清除。</p>'+bar(btn('保留進度','cancel')+main('確定重玩','reset')));
+ if(action==='preview')return previewRoute(arg);
+ if(cmd==='write')return writeRule();
+ if(action==='pair')return writeRule(arg);
+ if(action==='move')return confirmMove(actions(s).find(a=>a.id===arg));
+ try{
+  const prev=s.at;
+  if(cmd==='reset'){
+   const fresh=start(seed());
+   store.removeItem(KEY+'.previous');store.setItem(KEY,JSON.stringify(fresh));s=fresh;
+  }else s=save(store,s,cmd);
+  feedback=action==='buy'?'已購入'+goods[arg].name+'，餘 '+s.money+' 錢。':action==='offer'?'獵人的粗鹽已入庫。':'';
+  modal.close();
+  render(prev===s.at&&action!=='play');
+  if(prev===s.at&&action==='play'&&window.innerWidth<=700)document.querySelector('.right').scrollIntoView({block:'start'});
+ }catch(err){
+  modal.close();$('warning').textContent='未能完成這一步，請檢查瀏覽器儲存空間。進度仍保留在操作前。';window.scrollTo(0,0);console.error(err);
+ }
+});
+render();
+</script>
+</body>
+</html>
