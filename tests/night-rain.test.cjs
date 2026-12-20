@@ -9,7 +9,8 @@ const {start,step,KEY,save,restore,decode,predict,actions,goods,sale,penalty,pac
 const run=(s,...cmds)=>cmds.reduce(step,s);
 const next='next',hit='play:hit';
 const door=run(start(453),next,next,next,next);
-const shop=run(door,'play:demo',next,hit,hit,next,'settle',next);
+const enter='stairs:enter',knock='stairs:knock',rewrite='stairs:rewrite';
+const shop=run(door,'play:demo',enter,knock,knock,next,'settle',next);
 const visit=run(shop,next,'go:visit');
 const street=run(shop,next,'reserve:1','go:sell');
 function finish(s){
@@ -29,7 +30,7 @@ test('First night has only two actions, demonstration costs nothing, salt stays 
  assert.equal(shop.level,1);assert.ok(shop.words.includes('聚'));
 });
 test('Entire run without spending, upgrades, signatures or combinations',()=>{
- let s=run(door,hit,hit,next,hit,hit,next,'settle',next,next,'go:visit');
+ let s=run(door,hit,hit,enter,knock,knock,next,'settle',next,next,'go:visit');
  s=finish(s);assert.equal(s.money,760);assert.equal(s.level,1);assert.equal(s.skill,'');
  assert.equal(s.items[0].def,'salt');assert.equal(s.results.street.turns,3);
  assert.equal(s.visit.won,true);assert.deepEqual(decode(JSON.stringify(s)),s);
@@ -134,4 +135,48 @@ test('At high erosion four groups remain beatable. No final-hit counter loss.',(
  const s=structuredClone(street);s.erosion=4;encounter(s,'street');
  assert.equal(s.fight.total,4);assert.equal(run(s,hit,hit,hit,hit).at,'hush');
  assert.equal(predict({left:1,count:2,max:3},{hit:1}).lost,false);
+});
+test('Both door endings lead to the same two stair choices and landing rewards',()=>{
+ for(const guard of [['play:demo'],[hit,hit]]){
+  const silent=run(door,...guard);
+  assert.throws(()=>step(silent,next));
+  const sign=step(silent,enter);
+  assert.equal(sign.at,'stairs');assert.equal(sign.fight,null);
+  assert.deepEqual(sign.words,['退','封']);assert.equal(sign.charge,1);
+  assert.throws(()=>step(sign,hit));assert.throws(()=>step(sign,'play:write000'));
+  assert.throws(()=>step(sign,enter));assert.throws(()=>step({...sign,charge:0},rewrite));
+  for(const [path,total] of [[[knock,knock],3],[[rewrite],2]]){
+   const landing=run(sign,...path);
+   assert.equal(landing.at,'capture');assert.equal(landing.charge,total);
+   assert.deepEqual(landing.words,['退','封','聚']);
+   assert.equal(landing.xp,door.xp+20);assert.equal(landing.erosion,door.erosion+1);
+   assert.equal(landing.energy,door.energy);assert.deepEqual(landing.items,door.items);
+   assert.equal(landing.money,door.money);assert.equal(landing.rep,door.rep);
+   assert.equal(landing.results.stairs.turns,undefined);
+   assert.deepEqual(decode(JSON.stringify(landing)),landing);
+   assert.throws(()=>step(landing,knock));assert.throws(()=>step(landing,rewrite));
+   assert.equal(run(landing,next,'settle').charge,total+1);
+  }
+ }
+});
+test('First knock stays on 2F through reload, second knock alone takes the group to 1F',()=>{
+ const sign=run(door,'play:demo',enter);
+ const first=step(sign,knock);
+ assert.deepEqual(first,{...sign,history:[...sign.history,knock]});
+ const resumed=decode(JSON.stringify(first));
+ assert.throws(()=>step(resumed,rewrite));
+ assert.equal(step(resumed,knock).at,'capture');
+ assert.equal(decode(JSON.stringify({...first,charge:2})),null);
+});
+test('Resume a v5.3.1 save after one stair hit without replaying combat or granting extra charge',()=>{
+ // Reconstruct the changed fields from the v5.3.1 snapshot, seed 453.
+ const old=step(door,'play:demo');
+ old.history.push(next,hit);old.at='stairs';old.words=['退','封'];old.charge=1;
+ old.transactions.push({id:'borrow',label:'收回門框上的舊碎片，取回「退、封」與充能 1'});
+ old.fight={left:1,total:2,max:3,count:1,turns:1,used:['hit'],last:'驅散　還有 1 段。',boost:0,lock:false};
+ const resumed=decode(JSON.stringify(old));
+ assert.deepEqual(resumed,old);assert.throws(()=>step(resumed,hit));
+ const landing=step(resumed,knock);
+ assert.equal(landing.at,'capture');assert.equal(landing.charge,3);
+ assert.deepEqual(decode(JSON.stringify(landing)),landing);
 });

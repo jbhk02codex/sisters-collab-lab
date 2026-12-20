@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c161d">
-<!-- 任務：首玩守門與折返樓梯文案、呈現順序修正 | 作者：Codex | 2026-12-20 | v5.3.1 -->
+<!-- 任務：首晚後梯簡化 | 作者：Codex | 2026-12-21 | v5.3.3 -->
 <title>夜雨寄物所｜零點取件</title>
 <style>
 :root{color-scheme:dark;--ink:#0b141b;--fg:#f7f2e6;--sub:#b6c8cd;--line:#344850;--fog:#91cfca;--sun:#ffda95;--red:#ff9984;--serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif}
@@ -145,6 +145,14 @@ main:focus{outline:none}
  .board:has(.first-night) .paper strong{font-size:16px}
  .board:has(.first-night) .lead{line-height:1.52}
  .board:has(.first-night) .stack{margin:8px 0}
+}
+.stair-copy h2{margin-top:22px}
+.stair-copy .paper{margin:16px 0}
+.board:has(.stair-copy) .left .lead{margin-top:6px}
+@media(max-width:700px){
+ .board:has(.stair-copy) .scene{height:clamp(138px,21svh,190px)}
+ .board:has(.stair-copy) .left p{line-height:1.7}
+ .board:has(.stair-copy) .right{padding-top:15px}
 }
 </style>
 </head>
@@ -301,6 +309,37 @@ function predict(f,a){
  const count=Math.max(0,f.count+(a.tick??1));
  return {left,count,won:!left,lost:!!left&&count>=f.max};
 }
+// The first night uses the saved action history, with no combat counter.
+// A legacy game already partway down the stairs keeps its progress and costs.
+function readyToLeave(s){
+ return s.history.at(-1)==='stairs:knock'||Boolean(s.fight&&(s.fight.left===1||s.fight.boost));
+}
+function reachLanding(s,legacy=false){
+ s.words.push('聚');s.charge+=2;s.erosion=clamp(s.erosion+1);s.xp+=20;
+ log(s,'catch',legacy?'收容折返樓梯，永久詞「聚」、充能 +2、經驗 +20、侵蝕 +1':'帶阿芬走到一樓，取得永久詞「聚」、充能 +2、經驗 +20、侵蝕 +1');
+ go(s,'capture');
+}
+function takeStairs(s,choice){
+ if(choice==='enter'){
+  ensure(s.at==='silent');
+  s.words.push('退','封');s.charge++;
+  log(s,'borrow','從洗衣店門框取下「退、封」碎片，充能 +1');
+  go(s,'stairs');
+  return;
+ }
+ ensure(s.at==='stairs');
+ const second=readyToLeave(s);
+ if(choice==='knock'){
+  if(!second){s.fight=null;return}
+ }else{
+  ensure(choice==='rewrite'&&!second&&s.charge>=1);
+  s.charge--;
+  log(s,'stairs-ink','把樓層牌的「必須」改成「可以」，充能 −1');
+ }
+ s.fight=null;
+ s.results.stairs={won:true,used:[choice]};
+ reachLanding(s);
+}
 function play(s,key){
  const id=s.at,f=s.fight;
  let a=actions(s).find(m=>m.id===key);
@@ -326,10 +365,7 @@ function play(s,key){
  s.results[id]={turns:f.turns,used:f.used,won:p.won,total:f.total};
  s.fight=null;
  if(id==='door')go(s,'silent');
- if(id==='stairs'){
-  s.words.push('聚');s.charge+=2;s.erosion=clamp(s.erosion+1);s.xp+=20;
-  log(s,'catch','收容折返樓梯，永久詞「聚」、充能 +2、經驗 +20、侵蝕 +1');go(s,'capture');
- }
+ if(id==='stairs')reachLanding(s,true); // v5.3 history replay only
  if(id==='water'){
   s.visit={won:p.won,fee:fee(s),loss:p.lost?penalty(s,'clock-shop'):''};go(s,'shore');
  }
@@ -366,10 +402,15 @@ function settle(s){
 }
 const next={intro:'ticket',ticket:'salt',salt:'promise',promise:'door',silent:'stairs',capture:'dawn',report:'shop',shop:'route',shore:'street',hush:'address',call:'close'};
 function ensure(ok){if(!ok)throw Error('這一步已失效')}
-function step(old,command){
+function step(old,command){return transition(old,command,false)}
+function transition(old,command,replay){
  const s=structuredClone(old),[cmd,arg]=command.split(':'),at=s.at;
  ensure(command.length<60);
- if(cmd==='next'){
+ // Validate old histories with their original stairs commands and receipts.
+ if(!replay&&at==='silent')ensure(command==='stairs:enter');
+ if(!replay&&at==='stairs')ensure(cmd==='stairs');
+ if(cmd==='stairs'){ensure(command==='stairs:'+arg);takeStairs(s,arg)}
+ else if(cmd==='next'){
   ensure(next[at]);
   if(at==='ticket'){
    s.money+=100;add(s,'salt',0,'櫃檯存貨');log(s,'debt','獵人結清舊貨款 +100 錢');
@@ -429,7 +470,7 @@ function decode(raw){
  try{
   const x=JSON.parse(raw);
   if(!x||x.saveVersion!==VERSION||!Number.isSafeInteger(x.seed)||!Array.isArray(x.history)||x.history.length>5000)return null;
-  const copy=x.history.reduce(step,start(x.seed));
+  const copy=x.history.reduce((state,cmd)=>transition(state,cmd,true),start(x.seed));
   return JSON.stringify(copy)===JSON.stringify(x)?copy:null;
  }catch{return null}
 }
@@ -488,10 +529,25 @@ function scene(kind, quiet=false){
  <path d="M-89 214l1 19m100-24-1 13m85-17 5 42m-172 164-2 25m81 20-6 47m-107-61-4 50m116 45-6 55m74-46-4 25" stroke="#daffff" opacity=".65" stroke-width="2"/>
  ${repeat(42,()=>`<ellipse cx="${rand()*260-130}" cy="${rand()*270+380}" rx="1.4" ry="${rand()*6+1}" fill="#dafbff" opacity=".65"/>`)}
  </g>`;
- const stairs=`<g transform="translate(540 0)"><path fill="#1d3645" d="M0 0H670V680H0Z"/><path fill="#081a26" d="M175 0H520V280H175Z"/>${repeat(15,i=>`<path d="M${170-i*16} ${244+i*30}h${345+i*32}l17 30H${154-i*16}Z" fill="#112535" stroke="#547483" stroke-width="2"/>`)}<path d="M90 0V160L-130 430M538 0V160L690 430" stroke="#090f14" stroke-width="19" fill="none"/><path stroke="#cee6cf" stroke-width="9" d="M247 81h196"/><rect x="295" y="146" width="93" height="61" rx="4" fill="#42675e"/><text x="341" y="189" text-anchor="middle" font-size="36" fill="#d9e6db">2F</text></g>`;
+ const stairs=`<g transform="translate(540 0)"><path fill="#1d3645" d="M0 0H670V680H0Z"/><path fill="#081a26" d="M175 0H520V280H175Z"/>${repeat(15,i=>`<path d="M${170-i*16} ${244+i*30}h${345+i*32}l17 30H${154-i*16}Z" fill="#112535" stroke="#547483" stroke-width="2"/>`)}<path d="M90 0V160L-130 430M538 0V160L690 430" stroke="#090f14" stroke-width="19" fill="none"/><path stroke="#cee6cf" stroke-width="9" d="M247 81h196"/><path d="M279 124h102l25 25v72H279Z" fill="#285354" stroke="#adc8b8" stroke-width="3"/><path d="M284 221v9m23-9v24m47-24v13m33-13v18" stroke="#95ccca" stroke-width="2"/><text x="341" y="189" text-anchor="middle" font-size="51" fill="#d9e6db">2F</text></g>`;
+ const tracks=repeat(7,i=>`<g transform="translate(${871+(i%2?1:-1)*(18+i*4)} ${265+i*45}) rotate(${i%2?12:-14}) scale(${.58+i*.11})" fill="#9ad9d8" opacity="${.67-i*.055}"><path d="M-10 4Q-20-20-4-23Q13-25 10-8L6 2Z"/><path d="M-8 10l14-2 2 11Q1 28-8 20Z"/></g>`);
+ const landing=`<g transform="translate(546 0)">
+ <rect width="660" height="680" fill="#223742"/><path d="M0 0h660v480H0z" fill="#27404a"/>
+ <path d="M140 446V55h385v391Z" fill="#0e1d24"/>
+ <path d="M160 438V78h345v360Z" fill="url(#glass)"/>
+ <path d="M160 345l105-83 92 52 95-57 53 57v124H160Z" fill="#3a5e68"/>
+ <path d="M157 280h354M391 81v358" stroke="#223b45" stroke-width="15"/>
+ <path d="M146 55l183 50v427l-183-84Z" fill="#193039" stroke="#527076" stroke-width="5"/>
+ <path d="M163 82l143 40v161l-143-29Z" fill="#2c4850"/>
+ <rect x="181" y="132" width="110" height="77" rx="5" fill="#735b38" stroke="#ffe5a1" stroke-width="3"/>
+ <text x="236" y="189" font-size="50" fill="#fff2d9" text-anchor="middle">1F</text>
+ <path d="M268 332h39" stroke="#e9ca8d" stroke-width="8"/>
+ <path d="M330 443h170l159 223H330Z" fill="#ffda94" opacity=".14"/>
+ <circle cx="405" cy="207" r="218" fill="url(#glow)"/>
+ </g>`;
  const door=`<g transform="translate(695 55)"><rect width="362" height="519" fill="#091a25" stroke="#496978" stroke-width="13"/><path fill="url(#glass)" d="M19 20h324v318H19z"/><path d="M20 170h321M181 20v317" stroke="#112532" stroke-width="9"/>${quiet?'':'<path fill="#0c2029" opacity=".88" d="M79 338l19-59 46-19q-50-122 33-123 79 0 53 123l48 30 14 48Z"/>'}<rect x="307" y="355" width="13" height="75" fill="#b69b77"/><path stroke="#acddd8" d="M-72 527l148-6 183 4 156-5m-405 23 169-6 103 4" stroke-width="3"/></g>`;
  const sign=(x,y,num)=>`<g transform="translate(${x} ${y}) rotate(-5)"><rect width="150" height="95" rx="7" fill="#1f494b" stroke="#98b2a6" stroke-width="4"/><text x="75" y="70" font-family="serif" font-size="67" fill="#dde5c9" text-anchor="middle">${num}</text></g>`;
- const object=kind==='clock'?`<g transform="translate(870 276)"><circle r="183" fill="#594539" stroke="#aa8056" stroke-width="13"/><circle r="158" fill="#d5c6a7"/><path d="M-152 44Q-74 17 6 44T152 44A158 158 0 0 1-152 44" fill="#59838a"/>${repeat(60,i=>`<path d="M0-148v${i%5?8:19}" stroke="#232e33" stroke-width="${i%5?2:5}" transform="rotate(${i*6})"/>`)}<path d="M-74-38 0 0 23-124" stroke="#26323a" stroke-width="10" fill="none"/><path d="M13-30-44 121" stroke="#9f4732" stroke-width="4"/></g>`:kind==='fen'?shirt:kind==='stairs'?stairs:kind==='address'?door+sign(772,150,'17')+sign(866,239,'17½'):kind==='door'||kind==='water'?door:kind==='phone'?`<g transform="translate(718 194) rotate(-7)"><rect x="24" y="66" width="284" height="230" rx="25" fill="#38505c"/><rect x="80" y="100" width="167" height="46" fill="#a7c3a6"/><text x="163" y="132" font-size="22" text-anchor="middle" fill="#123033">夜雨寄物所</text>${repeat(12,i=>`<rect x="${91+i%3*52}" y="${160+Math.floor(i/3)*29}" width="39" height="20" fill="#132836"/>`)}<path d="M0 91Q-26-30 172-27T328 89h-82l-15-49-131-2-14 53Z" fill="#0a1621" stroke="#627884" stroke-width="4"/></g>`:kind==='salt'?`<path fill="#ccbc9d" d="M766 208l-37 203 62 58 204-29-25-252Z"/><path stroke="#625749" stroke-width="4" d="M769 231l205-19"/><text x="852" y="339" fill="#665138" font-size="58" font-family="serif" text-anchor="middle">粗 鹽</text>${repeat(180,()=>`<circle cx="${rand()*440+648}" cy="${rand()*40+443}" r="${rand()*3}" fill="#fff5dc"/>`)}`:kind==='street'&&!quiet?repeat(3,i=>sign(599+i*200,205+i%2*61,15+2*i)):'';
+ const object=kind==='clock'?`<g transform="translate(870 276)"><circle r="183" fill="#594539" stroke="#aa8056" stroke-width="13"/><circle r="158" fill="#d5c6a7"/><path d="M-152 44Q-74 17 6 44T152 44A158 158 0 0 1-152 44" fill="#59838a"/>${repeat(60,i=>`<path d="M0-148v${i%5?8:19}" stroke="#232e33" stroke-width="${i%5?2:5}" transform="rotate(${i*6})"/>`)}<path d="M-74-38 0 0 23-124" stroke="#26323a" stroke-width="10" fill="none"/><path d="M13-30-44 121" stroke="#9f4732" stroke-width="4"/></g>`:kind==='fen'?shirt:kind==='stairs'?stairs+tracks:kind==='landing'?landing:kind==='address'?door+sign(772,150,'17')+sign(866,239,'17½'):kind==='door'||kind==='water'?door:kind==='phone'?`<g transform="translate(718 194) rotate(-7)"><rect x="24" y="66" width="284" height="230" rx="25" fill="#38505c"/><rect x="80" y="100" width="167" height="46" fill="#a7c3a6"/><text x="163" y="132" font-size="22" text-anchor="middle" fill="#123033">夜雨寄物所</text>${repeat(12,i=>`<rect x="${91+i%3*52}" y="${160+Math.floor(i/3)*29}" width="39" height="20" fill="#132836"/>`)}<path d="M0 91Q-26-30 172-27T328 89h-82l-15-49-131-2-14 53Z" fill="#0a1621" stroke="#627884" stroke-width="4"/></g>`:kind==='salt'?`<path fill="#ccbc9d" d="M766 208l-37 203 62 58 204-29-25-252Z"/><path stroke="#625749" stroke-width="4" d="M769 231l205-19"/><text x="852" y="339" fill="#665138" font-size="58" font-family="serif" text-anchor="middle">粗 鹽</text>${repeat(180,()=>`<circle cx="${rand()*440+648}" cy="${rand()*40+443}" r="${rand()*3}" fill="#fff5dc"/>`)}`:kind==='street'&&!quiet?repeat(3,i=>sign(599+i*200,205+i%2*61,15+2*i)):'';
  return `<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 680" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
  <defs>
  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#254a5e"/><stop offset="1" stop-color="#8cbbbe"/></linearGradient>
@@ -547,7 +603,7 @@ const listItems=items=>items.length?items.map(i=>'<p><b>'+itemName(i)+'</b>　'+
 const visitor='老周的太太在鐘錶行後房養病。門外的積水伸出一隻手，正摸向門栓。他想在零點前把水擋在外頭。';
 const priceNote=()=>s.rep<=3?'（口碑偏低，委託金已減兩成）':'';
 const lossText='失敗照付委託金，無經驗、無充能。只遺失一件隨身消耗品，沒帶就扣 30 錢，錢不足才改扣 1 口碑。';
-const journal=()=>'<ol class="log">'+s.transactions.map(t=>'<li>'+t.label+'</li>').join('')+'</ol>';
+const journal=()=>'<ol class="log">'+s.transactions.map(t=>'<li>'+(t.id==='catch'?t.label.replace('收容折返樓梯','帶阿芬走到一樓'):t.label)+'</li>').join('')+'</ol>';
 function book(){
  openModal('寄物所帳簿',meta()+(s.day===1?note('體力決定今晚能跑幾趟。充能是改字用的次數，口碑是街坊的信任，侵蝕越高，街上越危險。'):'')+'<p class="notice">詭異入侵約一個月。我們四個原本只替街坊保管行李。現在，他們連不敢帶回家的東西也交給我們。</p>'+
  note('你是店主。姊妹各有本業，改字的力量借自收容物。這局只存在本機瀏覽器。')+
@@ -557,7 +613,48 @@ function book(){
  detail('收支與收容紀錄',journal()||'')+bar(btn('從頭開始','restart','ghost')+main('回到現場','cancel')));
 }
 function hints(lines){
- return detail((s.at==='stairs'?'聽姊妹的觀察　·　不算出招':'聽姊妹的觀察　·　不花一手'),Object.entries(lines).map(([who,text])=>s.hints.includes(who)?'<p><b>'+who+'</b>　'+text+'</p>':btn(who,'hint:'+who,'ghost')).join(' ')+note('每人每晚一次，出牌另計。'));
+ return detail('聽姊妹的觀察　·　不花一手',Object.entries(lines).map(([who,text])=>s.hints.includes(who)?'<p><b>'+who+'</b>　'+text+'</p>':btn(who,'hint:'+who,'ghost')).join(' ')+note('每人每晚一次，出牌另計。'));
+}
+function stairArrival(){
+ const guard=s.demo
+  ? '取件單上的「必須」變成了「可以」。阿芬鬆開門把。「那我就不開了。」'
+  : '你驅散了最後一聲催促。阿芬鬆開門把，揉著僵硬的手指。「終於能放手了。」';
+ return board('stairs','第一晚　·　洗衣店','前門還淹著，走後梯',
+  '<p class="lead">'+guard+'</p><p>門檻上的水退了，街面卻還淹著。阿芬指著後梯：「下到一樓，側門出去就是騎樓。」</p>',
+  '<div class="stair-copy"><p>離開前，夏禾取下我們守門時貼在門框上的兩枚碎片。一枚刻著「退」，一枚刻著「封」。</p>'+
+  '<p class="good">「退」和「封」今晚用不著。碎片帶的 1 點充能，現在就能用來改字。</p>'+
+  '<h2>怎麼又是二樓？</h2>'+
+  '<p>明明下了一層，眼前還是那塊缺角的 2F 樓層牌。身後的腳步聲踩著阿芬的拍子。她一停，那聲音也停了。</p>'+
+  '<p>谷雨抹去牌子上的水，底下慢慢浮出一行濕字。</p>'+
+  slip('缺角的 2F 樓層牌',fights.stairs.rule)+bar(main('看看怎麼下樓','stairs:enter'))+'</div>');
+}
+function stairChoice(){
+ const second=readyToLeave(s);
+ const button=(id,title,cost,effect)=>`<button class="option" data-ui="stairs:${id}"><strong>${title}</strong><span>${effect}</span><span><b>${cost}</b></span></button>`;
+ const sign=slip('缺角的 2F 樓層牌',fights.stairs.rule);
+ if(second){
+  const line=s.fight?'腳步聲又跟上了阿芬。眼前還是那塊缺角的 2F 樓層牌。':'噹！腳步聲亂了一拍。阿芬才跨出一步，它就又踩上她的拍子。抬頭一看，還是那塊缺角的 2F。';
+  return board('stairs','第一晚　·　洗衣店後梯','帶阿芬走到一樓','<p class="lead" role="status">'+line+'</p>',
+   speak('咪咪',s.fight?'我牽著她。你一敲，我們就走！':'再敲一下！我牽著她，趁聲音散開就走。')+
+   '<div class="stack">'+button('knock',s.fight?'敲欄杆':'再敲一次欄杆','免費，不耗體力','趁腳步聲還沒跟上，帶阿芬走到一樓。')+'</div>');
+ }
+ return board('stairs','第一晚　·　洗衣店後梯','帶阿芬走到一樓',
+  '<p class="lead">阿芬放慢腳步，那聲音也慢了。它一跟上，你們就繞回二樓。</p>'+sign,
+  '<p class="lead first-night">夏禾「打亂拍子，或改掉這行字。」</p>'+
+  '<div class="stack">'+button('knock','敲欄杆（共兩次）','免費，保留充能，不耗體力','先敲亂拍子，再敲一次趁機下樓。')+
+  (s.charge?button('rewrite','把「必須」改成「可以」','用 1 點充能，不耗體力','不用再繞回二樓，改一次就到一樓。'):'')+'</div>');
+}
+function stairLanding(){
+ const way=s.results.stairs.used[0];
+ const outcome=way==='rewrite'?'牌上的「必須」化成了「可以」。這回，沒什麼能逼你們走回二樓。':way==='knock'?'欄杆一響，腳步聲散了。咪咪牽著阿芬，趁那聲音還沒跟上，一口氣走完最後一階。':'身後的腳步聲消失了。';
+ return board('landing','第一晚　·　後梯側門','阿芬踩上了一樓',
+  '<p class="lead">'+outcome+'</p><p>側門外就是騎樓。阿芬踩到乾地，抱緊襯衫，回頭朝你笑了。</p>'+
+  speak('阿芬','這次真的是一樓了。謝謝你們。'),
+  '<div class="stair-copy"><p>你回頭一看，散在階梯上的濕腳印正一道道往回縮。它們全被吸回那塊缺角的樓層牌，擠成一滴水，凝成一枚刻著字的碎片。</p>'+
+  slip('取得永久詞　／　以後都能用','聚　把散開的東西拉到一起。')+
+  speak('咪咪','下次好幾個聲音一起喊，我先把它們聚到一處，你就能一次驅散。')+
+  '<div class="notice">充能 +2，現在共 <b>'+s.charge+' 點</b>　·　經驗 +20　·　侵蝕 +1</div>'+
+  bar(main('帶著「聚」回店'))+'</div>');
 }
 function pageStory(){
  switch(s.at){
@@ -575,13 +672,8 @@ function pageStory(){
  '<p>詭異闖進這條街快一個月了。我們四個普通人，把寄物櫃檯改成了收容小店。現在得靠收來的東西，改掉紙上的字。</p>'+
  speak('夏禾','這張舊貼紙能改字。今晚讓你免費改一次。')+
  '<div class="notice">今晚你親自陪阿芬守門，再走後梯回家。這趟會用完今天的體力，粗鹽留在店裡。</div>'+note('獵人剛結清舊貨款，已收 100 錢。'),main('陪阿芬進洗衣店'));
- case 'silent':return story('door','第一晚　零點  ·  洗衣店',s.demo?'整條街，忽然靜了':'門外沒聲音了',
- (s.demo?slip('取件單　／　墨跡還沒乾','取件者到店時，保管人<mark>可以</mark>開門。'):'<p>你驅散了最後一聲催促。門把鬆了。</p>')+
- speak('阿芬','那我就不開了。')+'<p>她慢慢鬆開手。門外的積水退下去，後樓梯卻響起兩串腳步。</p>'+note('從門框收回「退」和「封」。碎片有 1 點充能，夠你改一次字。'),main('從後梯離開'),true);
- case 'capture':return story('stairs','第一晚　零點過後  ·  收容','把折返樓梯收進掌心',
- '<p>最後一串腳步縮進樓層牌。牌子揭下來，只剩下薄薄一片。阿芬的腳終於踩上了一樓。</p>'+
- slip('收容成功　／　永久詞　＋ 2 充能','聚　把散開的東西拉回一處。')+
- speak('咪咪','要是有好幾個聲音一起喊，我就能把它們領到同一扇門。')+note('「聚」可以反覆用。改字會用掉充能，也能用一張修正貼紙代付。'),main('帶著「聚」回店'),true);
+ case 'silent':return stairArrival();
+ case 'capture':return stairLanding();
  case 'dawn':return story('fen','第二天　清晨  ·  結帳','阿芬來還那張單子',
  speak('阿芬','昨晚我終於睡著了。今早水痕從我門前一路拐進鐘錶行，老周也跟著我來了。')+
  '<div class="notice">委託金 300 錢，經驗 +20、充能 +1、口碑 +1。今天體力回滿。</div>',main('收下委託金','settle'),true);
@@ -677,15 +769,6 @@ function firstNightCopy(a){
   if(a.id==='demo')return ['夏禾・改令','把「必須」改成「可以」。阿芬可以不開門，敲門聲立刻停下。','免費示範一次，粗鹽留著'];
   return ['驅散',p.won?'趕走最後一聲催促，阿芬就能鬆開門把。':'趕走一聲。再驅散一次就能守住門。',free];
  }
- const finish='腳步聲全消失，收容樓梯，拿到「聚」。';
- const cost='用掉 '+a.charge+' 點充能';
- switch(a.id){
-  case 'hit':return ['驅散',p.won?finish:'打散一段腳步聲。再驅散一次就能收容樓梯。',free];
-  case 'block':return ['封門',(p.count<f.count?'讓腳步退遠一格。':'暫時擋住腳步聲，讓它停在原處。')+'回音還在，仍要驅散。','免費，本場一次'];
- }
- if(a.word==='退')return ['退・讓腳步退回去',p.won?finish:'退掉一段腳步聲，還剩一段。腳步不會靠近。',cost];
- if(a.word==='封')return ['封・鎖住折返口','腳步聲暫停。下次驅散就能清掉剩下的'+(f.left===1?'一':'兩')+'段。',cost];
- return [a.name,a.desc,a.cost];
 }
 function firstNightOption(a,primary=false){
  const [name,effect,cost]=firstNightCopy(a);
@@ -701,21 +784,6 @@ function firstNight(d,moves){
    '<p class="lead first-night" role="status">'+status+'</p>'+note('別讓取件單逼她開門。選好再確認。')+
    '<div class="stack">'+firstNightOption(moves.find(a=>a.id==='demo'),true)+firstNightOption(hit)+'</div>');
  }
- const words=moves.filter(a=>a.word&&!a.missing);
- const block=moves.find(a=>a.id==='block');
- const status=f.boost?'折返口已封住。現在驅散就能收容。':f.left===1?'只剩最後一段腳步聲。':'兩段腳步聲，可以直接驅散。';
- const timing='<p>手數只記錄你出了幾次招，目前用了 '+f.turns+' 手。</p>'+
-  '<p>計數代表腳步有多近，目前 '+f.count+' / '+f.max+'。驅散會前進一格，退和封門會退一格，封住樓梯則停在原處。</p>'+
-  '<p>出招後先看腳步聲是否消失。清掉最後一段就成功，即使計數剛好滿了也算。計數滿了還有回音，才會回到二樓重試。</p>';
- return board('stairs','第一晚　·　洗衣店後梯','收容折返樓梯，拿到「聚」',
-  '<p class="lead">你們又繞回二樓。讓腳步聲消失，就能把樓梯收進牌裡。「聚」以後都能用。</p>'+paper,
-  '<h3 class="first-night" role="status">'+status+'</h3>'+
-  '<div class="stack">'+firstNightOption(hit,true)+'</div>'+
-  (words.length?note('也能改字。還有 '+s.charge+' 點充能，夠改一次。')+
-   '<div class="stack">'+words.map(a=>firstNightOption(a)).join('')+'</div>':'')+
-  (block?detail('其他可用招式 · 封門',firstNightOption(block)):'')+
-  detail('查看出招紀錄與判定順序',timing)+
-  hints({夏禾:'牌上寫的是腳步，沒說人非得跟著走。',咪咪:'阿芬每走一步，都先回頭看一眼。',谷雨:'第二次經過這裡，牆上的刮痕也一樣。'}));
 }
 function confirmFirstNight(a){
  const [name,effect,cost]=firstNightCopy(a),p=predict(s.fight,a);
@@ -727,7 +795,7 @@ function confirmFirstNight(a){
 }
 function fight(){
  const f=s.fight,id=s.at,d=fights[id],moves=actions(s);
- if(id==='door'||id==='stairs')return firstNight(d,moves);
+ if(id==='door')return firstNight(d,moves);
  const combo=moves.find(a=>a.card==='誘聲'&&!a.item);
  const recommended=combo&&!combo.missing?combo:moves.find(a=>a.card==='誘聲'&&!a.missing);
  const options=[recommended,moves[0]].filter(Boolean);
@@ -747,7 +815,7 @@ function fight(){
  hints({夏禾:id==='street'?'看「分頭」，能改的是聲音的去向。':'先看動作，能退的東西就不必硬擋。',咪咪:'街坊還在裡面，沒人敢出來。',谷雨:id==='address'?'門牌換了，螺絲孔還在原處。':'看清期限，最後一手也來得及。'})));
 }
 function confirmMove(a){
- if(s.at==='door'||s.at==='stairs')return confirmFirstNight(a);
+ if(s.at==='door')return confirmFirstNight(a);
  const editing=!!a.word;
  const p=predict(s.fight,a);
  openModal(a.name,'<p>'+a.desc+'</p><p class="gold">'+a.cost+'</p><div class="notice">'+outcome(a)+'</div>'+
@@ -782,7 +850,7 @@ function ending(){
  const r=s.results.sale,v=s.visit,t=s.results.street;
  const line=r?(r.grade>=2?'門栓沒動。她說，今晚終於聽見鐘在走了。':r.grade===0?'水淹進後房。人都撤出來了，店裡的鐘全停了。':'我把她扶上樓了。水還在樓下。'):v.won?'謝謝你陪我守住這道門。':'鐘錶行進了水，還好人都出來了。';
  return '<section class="wide">'+label('兩晚完  ·  寄物所')+'<h1>零點取件</h1>'+speak('老周留下的話',line)+
- '<div class="grid">'+panel('<h2>第一晚　阿芬</h2><p>守住洗衣店，收入 300 錢。'+(s.demo?'改令免付一次，':'用驅散擋下假聲，')+'收容折返樓梯，永久取得「聚」。</p>')+
+ '<div class="grid">'+panel('<h2>第一晚　阿芬</h2><p>守住洗衣店，收入 300 錢。'+(s.demo?'改令免付一次，':'用驅散擋下假聲，')+'帶阿芬走到一樓，取得永久詞「聚」。</p>')+
  panel('<h2>第二晚　老周 · '+(r?'交貨':'親赴')+'</h2>'+(r?receipt(r):'<p>入帳 '+v.fee+' 錢。'+(v.won?'守住鐘錶行。經驗 +20、充能 +1、口碑 +1。':'沒守住。無委託經驗或充能，只'+v.loss+'。')+'</p>'))+'</div>'+
  '<p class="notice">叫門聲共 '+t.total+' 群，這次用了 '+t.turns+' 手。'+(t.used.includes('誘聲')?'逐群驅散要 '+t.total+' 手。':'試試先「聚」再驅散，兩手就能清場。')+'</p>'+
  meta()+'<p>永久詞　'+s.words.join('、')+'　·　'+(s.level===2?'掛上招牌':'保留小店')+'</p>'+detail('兩晚收支與收容',journal(),true)+bar(main('重玩兩晚','restart'))+'</section>';
@@ -797,7 +865,7 @@ function render(keep=false){
  const day=['dawn','report','shop','route','water','shore','street','hush','address','call','close','end'].includes(s.at)?'第二天':'第一天';
  const part=({day:'白天',night:'夜間',dusk:'黃昏',settlement:'結帳'})[s.phase];
  $('period').innerHTML=day+'<i></i>'+part;
- page.innerHTML=s.fight?fight():s.at==='shop'?shop():s.at==='route'?route():s.at==='end'?ending():pageStory();
+ page.innerHTML=s.at==='stairs'?stairChoice():s.fight?fight():s.at==='shop'?shop():s.at==='route'?route():s.at==='end'?ending():pageStory();
  const n=s.at==='end'?4:day==='第一天'?(s.phase==='night'?2:1):s.phase==='night'||s.at==='close'?4:3;
  $('foot').innerHTML='<span>'+day+' · '+part+'　'+[1,2,3,4].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span><span>'+(volatile?'暫存於本頁':s.history.length?'已自動儲存':'入侵後約一個月')+'</span>';
  if(keep){page.querySelectorAll('details').forEach((x,i)=>x.open=!!open[i]);window.scrollTo(0,y)}
@@ -822,7 +890,7 @@ document.addEventListener('click',e=>{
   }else s=save(store,s,cmd);
   feedback=action==='buy'?'已購入'+goods[arg].name+'，餘 '+s.money+' 錢。':action==='offer'?'獵人的粗鹽已入庫。':'';
   modal.close();
-  render(prev===s.at&&action!=='play');
+  render(prev===s.at&&action!=='play'&&action!=='stairs');
   if(prev===s.at&&action==='play'&&window.innerWidth<=700)document.querySelector('.right').scrollIntoView({block:'start'});
  }catch(err){
   modal.close();$('warning').textContent='未能完成這一步，請檢查瀏覽器儲存空間。進度仍保留在操作前。';window.scrollTo(0,0);console.error(err);
